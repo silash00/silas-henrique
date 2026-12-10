@@ -58,7 +58,7 @@ export default function WorkDetailModal({
 
               <div className="grid gap-6 p-6 md:grid-cols-12 md:gap-10 md:p-10">
                 <div className="md:col-span-5">
-                  <p className="text-sm font-medium text-accent">
+                  <p className="text-sm font-medium text-accent-text">
                     {t(shown.kindKey)}
                   </p>
                   <DialogTitle className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">

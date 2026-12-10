@@ -7,7 +7,7 @@ import { useLocale } from '../../context/useLocale';
 import { gsap, MOTION_OK, SplitText, useGSAP } from '../../lib/gsap';
 
 const linkClass =
-  'font-medium underline decoration-accent-fg/40 underline-offset-4 transition-colors hover:decoration-accent-fg';
+  'font-medium underline decoration-slab-fg/40 underline-offset-4 transition-colors hover:decoration-slab-fg';
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
@@ -69,19 +69,19 @@ export default function Contact() {
     <section ref={root} id="contato" aria-labelledby="contact-title">
       <div
         data-slab
-        className="bg-accent pt-24 pb-20 text-accent-fg md:pt-36 md:pb-28"
+        className="bg-slab pt-24 pb-20 text-slab-fg md:pt-36 md:pb-28"
       >
         <Container>
           <h2
             id="contact-title"
             data-contact-title
-            className="display max-w-[12ch] text-[clamp(3rem,8.5vw,8rem)]"
+            className="display max-w-[12ch] text-[clamp(3rem,8.5vw,8rem)] text-slab-title"
           >
             {t('contact.title')}
           </h2>
 
           <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-[44ch] text-lg leading-relaxed text-accent-fg/85 md:text-xl md:leading-relaxed lg:col-span-6">
+            <p className="max-w-[44ch] text-lg leading-relaxed text-slab-fg md:text-xl md:leading-relaxed lg:col-span-6">
               {t('contact.intro')}
             </p>
 
@@ -90,12 +90,12 @@ export default function Contact() {
                 href={pitch.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-3 rounded-full bg-accent-fg px-7 py-4 text-lg font-medium text-accent transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex w-fit items-center gap-3 rounded-full bg-slab-fg px-7 py-4 text-lg font-medium text-slab transition-transform hover:-translate-y-0.5 active:translate-y-0"
               >
                 <FaWhatsapp aria-hidden className="size-6" />
                 {t('contact.whatsapp')}
               </a>
-              <p className="text-base text-accent-fg/85 lg:text-right">
+              <p className="text-base text-slab-fg lg:text-right">
                 {t('contact.emailLabel')}{' '}
                 <a href={`mailto:${pitch.email}`} className={linkClass}>
                   {pitch.email}
@@ -104,7 +104,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <p className="mt-16 border-t border-dashed border-accent-fg/30 pt-6 text-base text-accent-fg/85 md:mt-24">
+          <p className="mt-16 border-t border-dashed border-slab-fg/35 pt-6 text-base text-slab-fg md:mt-24">
             {t('contact.elsewhere')}{' '}
             <a
               href={pitch.linkedin}

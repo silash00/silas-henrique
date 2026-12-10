@@ -124,7 +124,7 @@ export default function Works() {
                 </button>
 
                 <div className="flex flex-col lg:col-span-4 lg:pt-1">
-                  <p className="text-sm font-medium text-accent">
+                  <p className="text-sm font-medium text-accent-text">
                     <span key={t(work.kindKey)} data-work-kind>
                       {t(work.kindKey)}
                     </span>

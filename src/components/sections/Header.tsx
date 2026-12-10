@@ -56,7 +56,7 @@ export default function Header() {
                     {count ? (
                       <sup
                         aria-hidden
-                        className="mt-0.5 ml-0.5 text-[0.65rem] font-medium tabular-nums text-accent"
+                        className="mt-0.5 ml-0.5 text-[0.65rem] font-medium tabular-nums text-accent-text"
                       >
                         {count}
                       </sup>

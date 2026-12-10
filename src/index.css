@@ -11,32 +11,41 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Palette — "Ultramar"
- * paper   #EEF0F4  cool light ground
- * ink     #0D1033  deep ultramarine ink (doubles as the dark-theme ground)
- * accent  #2A2BE0  ultramarine, used sparingly
+ * Palette — "Jellyfish"
+ * Stout            #110B0B  ink (light) / ground (dark)
+ * Dynamite Red     #E02E0B  accent fills: buttons, markers, portrait
+ * Jack and Coke    #941108  accent text (light), contact slab
+ * Vampiric Council #5A0E0B  secondary text (light)
+ * Mimolette Orange #EE8814  accent text (dark), slab headline
+ * Artichoke Heart  #E3D28A  surfaces (light) / ink (dark)
  */
 :root {
-  --paper: #eef0f4;
-  --surface: #e2e5ee;
-  --ink: #0d1033;
-  --ink-soft: #4a4f6e;
-  --line: #c9cddb;
-  --accent: #2a2be0;
+  --paper: #f1e7b8;
+  --surface: #e3d28a;
+  --ink: #110b0b;
+  --ink-soft: #5a0e0b;
+  --line: #c4ae6e;
+  --accent: #e02e0b;
   --accent-fg: #ffffff;
-  --signal: #0f8a5a;
+  --accent-text: #941108;
+  --slab: #941108;
+  --slab-fg: #e3d28a;
+  --slab-title: #ee8814;
   color-scheme: light;
 }
 
 .dark {
-  --paper: #0d1033;
-  --surface: #161a4a;
-  --ink: #eef0f4;
-  --ink-soft: #a6abcb;
-  --line: #2a2f66;
-  --accent: #8a8fff;
-  --accent-fg: #0d1033;
-  --signal: #3fd69a;
+  --paper: #110b0b;
+  --surface: #1f1311;
+  --ink: #e3d28a;
+  --ink-soft: #b5a77c;
+  --line: #4a2d28;
+  --accent: #e02e0b;
+  --accent-fg: #ffffff;
+  --accent-text: #ee8814;
+  --slab: #941108;
+  --slab-fg: #e3d28a;
+  --slab-title: #ee8814;
   color-scheme: dark;
 }
 
@@ -49,7 +58,10 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
-  --color-signal: var(--signal);
+  --color-accent-text: var(--accent-text);
+  --color-slab: var(--slab);
+  --color-slab-fg: var(--slab-fg);
+  --color-slab-title: var(--slab-title);
 }
 
 html {
