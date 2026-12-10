@@ -17,16 +17,17 @@
     />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="theme-color"
-      content="#f1e7b8"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#110b0b"
-      media="(prefers-color-scheme: dark)"
-    />
+    <meta name="theme-color" content="#110b0b" />
+    <script>
+      // Apply the dark house theme before first paint (no light flash)
+      try {
+        if (localStorage.getItem('darkMode') !== 'false') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
     <link rel="canonical" href="https://silashenrique.dev/" />
     <title>Silas Henrique — Desenvolvedor Front-End Freelance</title>
     <meta
