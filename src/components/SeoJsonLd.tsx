@@ -6,7 +6,8 @@ const data = {
   name: pitch.name,
   url: 'https://silashenrique.dev/',
   jobTitle: 'Front-End & Creative Developer',
-  sameAs: [pitch.whatsapp, pitch.linkedin, pitch.github],
+  // Profiles that identify the person; a chat link (wa.me) is not one
+  sameAs: [pitch.linkedin, pitch.github],
   email: `mailto:${pitch.email}`,
 } as const;
 
