@@ -25,6 +25,36 @@ export const enUS = {
   'hero.cta.secondary': 'See projects',
   'hero.photoAlt': 'Silas Henrique',
 
+  'services.title': 'What I do',
+  'services.intro':
+    'Small and mid-sized projects, from first sketch to live site. You talk directly to the person building it.',
+  'services.sites.title': 'Websites and landing pages',
+  'services.sites.body':
+    'Fast, easy-to-edit pages built to turn visits into enquiries.',
+  'services.commerce.title': 'Stores and ordering systems',
+  'services.commerce.body':
+    'Storefronts, catalogs, and ordering flows with PIX and WhatsApp, without manual spreadsheets or rework.',
+  'services.automation.title': 'Automation and AI',
+  'services.automation.body':
+    'n8n integrations, AI assistants, and dashboards that take repetitive tasks off your plate.',
+  'services.examples': 'Examples',
+
+  'process.title': 'How I work',
+  'process.intro':
+    'A simple process, so you know what to expect at every step.',
+  'process.talk.title': 'Conversation',
+  'process.talk.body':
+    'You tell me the problem. I ask questions until I understand what needs to change in your day-to-day.',
+  'process.proposal.title': 'Proposal',
+  'process.proposal.body':
+    'Scope, timeline, and price in writing, before any code is written.',
+  'process.build.title': 'Build',
+  'process.build.body':
+    'You follow progress through a preview link and give feedback along the way.',
+  'process.launch.title': 'Launch',
+  'process.launch.body':
+    'I publish it, show you how to use it, and keep an eye on the first days live.',
+
   'works.title': 'Recent work',
   'works.intro':
     'Projects born from real problems and turned into digital solutions.',
