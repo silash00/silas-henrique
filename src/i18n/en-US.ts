@@ -103,6 +103,7 @@ export const enUS = {
   'contact.title': 'Have a project in mind?',
   'contact.intro':
     'Tell me what you need. I’ll reply with questions, a suggested approach, and next steps.',
+  'contact.whoReplies': 'You talk directly with Silas, no middlemen.',
   'contact.whatsapp': 'Chat on WhatsApp',
   'contact.emailLabel': 'Prefer email?',
   'contact.elsewhere': 'You can also find me on',

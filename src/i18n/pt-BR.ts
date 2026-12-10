@@ -101,6 +101,7 @@ export const ptBR = {
   'contact.title': 'Tem um projeto em mente?',
   'contact.intro':
     'Me conte o que você precisa. Eu respondo com perguntas, uma ideia de caminho e os próximos passos.',
+  'contact.whoReplies': 'Você fala direto com Silas, sem intermediários.',
   'contact.whatsapp': 'Conversar no WhatsApp',
   'contact.emailLabel': 'Prefere e-mail?',
   'contact.elsewhere': 'Também estou no',

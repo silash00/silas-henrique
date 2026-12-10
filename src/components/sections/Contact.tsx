@@ -81,9 +81,26 @@ export default function Contact() {
           </h2>
 
           <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-[44ch] text-lg leading-relaxed text-slab-fg md:text-xl md:leading-relaxed lg:col-span-6">
-              {t('contact.intro')}
-            </p>
+            <div className="lg:col-span-6">
+              <p className="max-w-[44ch] text-lg leading-relaxed text-slab-fg md:text-xl md:leading-relaxed">
+                {t('contact.intro')}
+              </p>
+              {/* The real face behind the avatar: who actually replies */}
+              <div className="mt-8 flex items-center gap-4">
+                <img
+                  src="/images/silas-240.jpg"
+                  alt=""
+                  width={240}
+                  height={240}
+                  loading="lazy"
+                  decoding="async"
+                  className="size-14 rounded-full object-cover ring-2 ring-slab-fg/40"
+                />
+                <p className="text-base text-slab-fg">
+                  {t('contact.whoReplies')}
+                </p>
+              </div>
+            </div>
 
             <div className="flex flex-col gap-6 lg:col-span-6 lg:items-end">
               <a
