@@ -8,8 +8,11 @@ import Footer from '../components/sections/Footer';
 import SeoJsonLd from '../components/SeoJsonLd';
 import BlueprintGuides from '../components/BlueprintGuides';
 import ScrollRuler from '../components/ScrollRuler';
+import { useAwayTitle } from '../hooks/useAwayTitle';
 
 export default function HomePage() {
+  useAwayTitle();
+
   return (
     <div id="top" className="min-h-dvh bg-paper text-ink">
       <SeoJsonLd />

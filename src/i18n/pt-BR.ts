@@ -7,6 +7,8 @@ export const ptBR = {
   'seo.title': 'Silas Henrique — Desenvolvedor Front-End Freelance',
   'seo.description':
     'Silas Henrique, desenvolvedor front-end freelance: sites, lojas, sistemas de pedido e automações com React, TypeScript e IA.',
+  'tab.away': 'Psiu, seu site novo está aqui 👀',
+  'tab.back': 'Que bom que você voltou :)',
 
   'nav.label': 'Principal',
   'nav.services': 'Serviços',

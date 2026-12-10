@@ -9,6 +9,8 @@ export const enUS = {
   'seo.title': 'Silas Henrique — Freelance Front-End Developer',
   'seo.description':
     'Silas Henrique, freelance front-end developer: websites, online stores, ordering systems, and automations with React, TypeScript, and AI.',
+  'tab.away': 'Psst, your new website is here 👀',
+  'tab.back': 'Glad you’re back :)',
 
   'nav.label': 'Main',
   'nav.services': 'Services',
