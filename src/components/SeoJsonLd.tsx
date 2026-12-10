@@ -5,7 +5,7 @@ const data = {
   '@type': 'Person',
   name: pitch.name,
   url: 'https://silashenrique.dev/',
-  jobTitle: 'Freelance Front-End Developer',
+  jobTitle: 'Front-End & Creative Developer',
   sameAs: [pitch.whatsapp, pitch.linkedin, pitch.github],
   email: `mailto:${pitch.email}`,
 } as const;

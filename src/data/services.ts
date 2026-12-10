@@ -1,11 +1,14 @@
 import type { MessageKey } from '../i18n';
 
+/** A link that shows the service in practice: a project or this site. */
+export type ServiceExample =
+  { href: string; label: string } | { href: string; labelKey: MessageKey };
+
 export type Service = {
   id: string;
   titleKey: MessageKey;
   bodyKey: MessageKey;
-  /** Project anchors that show this service in practice. */
-  examples: readonly { id: string; label: string }[];
+  examples: readonly ServiceExample[];
 };
 
 export const SERVICES: readonly Service[] = [
@@ -14,8 +17,8 @@ export const SERVICES: readonly Service[] = [
     titleKey: 'services.sites.title',
     bodyKey: 'services.sites.body',
     examples: [
-      { id: 'loop', label: 'loöp' },
-      { id: 'jd', label: 'JD Ergonomia' },
+      { href: '#projeto-loop', label: 'loöp' },
+      { href: '#projeto-jd', label: 'JD Ergonomia' },
     ],
   },
   {
@@ -23,14 +26,23 @@ export const SERVICES: readonly Service[] = [
     titleKey: 'services.commerce.title',
     bodyKey: 'services.commerce.body',
     examples: [
-      { id: 'essencia', label: 'Essência Burguer' },
-      { id: 'icp', label: 'ICP Store' },
+      { href: '#projeto-essencia', label: 'Essência Burguer' },
+      { href: '#projeto-icp', label: 'ICP Store' },
     ],
   },
   {
     id: 'automation',
     titleKey: 'services.automation.title',
     bodyKey: 'services.automation.body',
-    examples: [{ id: 'essencia', label: 'Essência Burguer' }],
+    examples: [{ href: '#projeto-essencia', label: 'Essência Burguer' }],
+  },
+  {
+    id: 'creative',
+    titleKey: 'services.creative.title',
+    bodyKey: 'services.creative.body',
+    examples: [
+      { href: '#projeto-loop', label: 'loöp' },
+      { href: '#top', labelKey: 'services.thisSite' },
+    ],
   },
 ];

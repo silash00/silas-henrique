@@ -6,9 +6,9 @@ export const enUS = {
   'theme.toLight': 'Switch to light theme',
   skip: 'Skip to content',
 
-  'seo.title': 'Silas Henrique — Freelance Front-End Developer',
+  'seo.title': 'Silas Henrique — Front-End & Creative Developer',
   'seo.description':
-    'Silas Henrique, freelance front-end developer: websites, online stores, ordering systems, and automations with React, TypeScript, and AI.',
+    'Silas Henrique, freelance front-end and creative developer: websites, online stores, ordering systems, automations, and interactive experiences with motion.',
   'tab.away': 'Psst, your new website is here 👀',
   'tab.back': 'Glad you’re back :)',
 
@@ -21,7 +21,7 @@ export const enUS = {
 
   'hero.title': 'Websites and systems that do the manual work for you.',
   'hero.intro':
-    'I’m Silas Henrique, a freelance front-end developer. I build landing pages, online stores, ordering systems, and automations for small businesses and agencies, using React, TypeScript, and AI.',
+    'I’m Silas Henrique, a front-end and creative developer. I build websites, stores, and systems that simplify day-to-day work for small businesses, plus interactive, motion-rich experiences for brands and agencies.',
   'hero.cta.primary': 'Chat on WhatsApp',
   'hero.cta.secondary': 'See projects',
   'hero.portraitLabel': 'Portrait of Silas Henrique made of dots',
@@ -40,6 +40,10 @@ export const enUS = {
   'services.automation.title': 'Automation and AI',
   'services.automation.body':
     'n8n integrations, AI assistants, and dashboards that take repetitive tasks off your plate.',
+  'services.creative.title': 'Creative, interactive websites',
+  'services.creative.body':
+    'Scroll-driven animation, micro-interactions, and visual effects that make a brand memorable without slowing the site down.',
+  'services.thisSite': 'this site',
   'services.examples': 'Examples',
 
   'process.title': 'How I work',

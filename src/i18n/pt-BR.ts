@@ -4,9 +4,9 @@ export const ptBR = {
   'theme.toLight': 'Ativar tema claro',
   skip: 'Pular para o conteúdo',
 
-  'seo.title': 'Silas Henrique — Desenvolvedor Front-End Freelance',
+  'seo.title': 'Silas Henrique — Desenvolvedor Front-End e Creative Developer',
   'seo.description':
-    'Silas Henrique, desenvolvedor front-end freelance: sites, lojas, sistemas de pedido e automações com React, TypeScript e IA.',
+    'Silas Henrique, desenvolvedor front-end e creative developer freelance: sites, lojas, sistemas de pedido, automações e experiências interativas com animação.',
   'tab.away': 'Psiu, seu site novo está aqui 👀',
   'tab.back': 'Que bom que você voltou :)',
 
@@ -19,7 +19,7 @@ export const ptBR = {
 
   'hero.title': 'Sites e sistemas que fazem o trabalho manual por você.',
   'hero.intro':
-    'Sou Silas Henrique, desenvolvedor front-end freelance. Crio landing pages, lojas, sistemas de pedido e automações para pequenos negócios e agências, com React, TypeScript e IA.',
+    'Sou Silas Henrique, desenvolvedor front-end e creative developer. Crio sites, lojas e sistemas que simplificam o dia a dia de pequenos negócios, e experiências interativas com animação para marcas e agências.',
   'hero.cta.primary': 'Conversar no WhatsApp',
   'hero.cta.secondary': 'Ver projetos',
   'hero.portraitLabel': 'Retrato de Silas Henrique formado por pontos',
@@ -38,6 +38,10 @@ export const ptBR = {
   'services.automation.title': 'Automações e IA',
   'services.automation.body':
     'Integrações com n8n, assistentes com IA e painéis que tiram tarefas repetitivas do seu dia.',
+  'services.creative.title': 'Sites criativos e interativos',
+  'services.creative.body':
+    'Animações guiadas pelo scroll, microinterações e efeitos visuais que fazem a marca ser lembrada, sem deixar o site lento.',
+  'services.thisSite': 'este site',
   'services.examples': 'Exemplos',
 
   'process.title': 'Como trabalho',

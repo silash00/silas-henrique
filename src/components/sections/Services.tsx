@@ -40,13 +40,15 @@ export default function Services() {
                 <p className="mt-4 text-sm text-ink-soft">
                   {t('services.examples')}:{' '}
                   {service.examples.map((example, i) => (
-                    <span key={example.id}>
+                    <span key={example.href}>
                       {i > 0 && ', '}
                       <a
-                        href={`#projeto-${example.id}`}
+                        href={example.href}
                         className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
                       >
-                        {example.label}
+                        {'labelKey' in example
+                          ? t(example.labelKey)
+                          : example.label}
                       </a>
                     </span>
                   ))}
