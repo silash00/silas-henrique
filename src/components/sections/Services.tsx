@@ -1,41 +1,6 @@
 import Container from '../Container';
 import { useT } from '../../i18n/useT';
-import type { MessageKey } from '../../i18n';
-
-type Service = {
-  id: string;
-  titleKey: MessageKey;
-  bodyKey: MessageKey;
-  /** Project anchors that show this service in practice. */
-  examples: readonly { id: string; label: string }[];
-};
-
-const SERVICES: readonly Service[] = [
-  {
-    id: 'sites',
-    titleKey: 'services.sites.title',
-    bodyKey: 'services.sites.body',
-    examples: [
-      { id: 'loop', label: 'loöp' },
-      { id: 'jd', label: 'JD Ergonomia' },
-    ],
-  },
-  {
-    id: 'commerce',
-    titleKey: 'services.commerce.title',
-    bodyKey: 'services.commerce.body',
-    examples: [
-      { id: 'essencia', label: 'Essência Burguer' },
-      { id: 'icp', label: 'ICP Store' },
-    ],
-  },
-  {
-    id: 'automation',
-    titleKey: 'services.automation.title',
-    bodyKey: 'services.automation.body',
-    examples: [{ id: 'essencia', label: 'Essência Burguer' }],
-  },
-];
+import { SERVICES } from '../../data/services';
 
 export default function Services() {
   const t = useT();
@@ -44,7 +9,7 @@ export default function Services() {
     <section
       id="servicos"
       aria-labelledby="services-title"
-      className="border-t border-line py-20 md:py-28"
+      className="border-t border-dashed border-line py-20 md:py-28"
     >
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
@@ -63,7 +28,7 @@ export default function Services() {
           {SERVICES.map((service) => (
             <li
               key={service.id}
-              className="grid gap-3 border-t border-line py-8 first:border-t-0 first:pt-0 md:grid-cols-[1fr_1.1fr] md:gap-10 lg:first:pt-2"
+              className="grid gap-3 border-t border-dashed border-line py-8 first:border-t-0 first:pt-0 md:grid-cols-[1fr_1.1fr] md:gap-10 lg:first:pt-2"
             >
               <h3 className="text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight tracking-tight">
                 {t(service.titleKey)}

@@ -4,6 +4,7 @@ import Container from '../Container';
 import WorkDetailModal from './WorkDetailModal';
 import { WORKS, type WorkItem } from '../../data/works';
 import { useT } from '../../i18n/useT';
+import { useLocale } from '../../context/useLocale';
 import { gsap, MOTION_OK, useGSAP } from '../../lib/gsap';
 
 export default function Works() {
@@ -11,6 +12,7 @@ export default function Works() {
   const openerRef = useRef<HTMLElement | null>(null);
   const [selected, setSelected] = useState<WorkItem | null>(null);
   const t = useT();
+  const { locale } = useLocale();
 
   useGSAP(
     () => {
@@ -34,11 +36,26 @@ export default function Works() {
             { clipPath: 'inset(0% 0% 0% 0% round 20px)' }
           ).fromTo(el.querySelector('img'), { scale: 1.22 }, { scale: 1 }, 0);
         });
+
+        // Project labels decode as each project arrives
+        gsap.utils.toArray<HTMLElement>('[data-work-kind]').forEach((el) => {
+          gsap.to(el, {
+            duration: 1,
+            scrambleText: {
+              text: '{original}',
+              chars: 'lowerCase',
+              speed: 0.6,
+              revealDelay: 0.2,
+            },
+            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          });
+        });
       });
 
       return () => mm.revert();
     },
-    { scope: root }
+    // Re-run on locale change so labels decode the new copy
+    { scope: root, dependencies: [locale], revertOnUpdate: true }
   );
 
   const open = (work: WorkItem) => {
@@ -51,7 +68,7 @@ export default function Works() {
       ref={root}
       id="projetos"
       aria-labelledby="works-title"
-      className="border-t border-line py-20 md:py-28"
+      className="border-t border-dashed border-line py-20 md:py-28"
     >
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
@@ -73,7 +90,7 @@ export default function Works() {
               <li
                 key={work.id}
                 id={`projeto-${work.id}`}
-                className="grid scroll-mt-24 gap-8 border-t border-line py-12 first:border-t-0 first:pt-0 last:pb-0 md:py-16 lg:grid-cols-12 lg:gap-12"
+                className="grid scroll-mt-24 gap-8 border-t border-dashed border-line py-12 first:border-t-0 first:pt-0 last:pb-0 md:py-16 lg:grid-cols-12 lg:gap-12"
               >
                 <button
                   type="button"
@@ -108,7 +125,9 @@ export default function Works() {
 
                 <div className="flex flex-col lg:col-span-4 lg:pt-1">
                   <p className="text-sm font-medium text-accent">
-                    {t(work.kindKey)}
+                    <span key={t(work.kindKey)} data-work-kind>
+                      {t(work.kindKey)}
+                    </span>
                   </p>
                   <h3 className="mt-2 text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-bold tracking-tight">
                     {name}

@@ -6,11 +6,15 @@ import Process from '../components/sections/Process';
 import Contact from '../components/sections/Contact';
 import Footer from '../components/sections/Footer';
 import SeoJsonLd from '../components/SeoJsonLd';
+import BlueprintGuides from '../components/BlueprintGuides';
+import ScrollRuler from '../components/ScrollRuler';
 
 export default function HomePage() {
   return (
     <div id="top" className="min-h-dvh bg-paper text-ink">
       <SeoJsonLd />
+      <BlueprintGuides />
+      <ScrollRuler />
       <Header />
       <main id="conteudo">
         <Hero />

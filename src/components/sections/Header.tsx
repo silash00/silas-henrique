@@ -3,18 +3,22 @@ import Container from '../Container';
 import LocaleToggle from '../LocaleToggle';
 import ThemeToggle from '../ThemeToggle';
 import { pitch } from '../../data/pitch';
+import { SERVICES } from '../../data/services';
+import { WORKS } from '../../data/works';
+import { useScramble } from '../../hooks/useScramble';
 import { useT } from '../../i18n/useT';
 import type { MessageKey } from '../../i18n';
 
-const NAV: readonly { href: string; key: MessageKey }[] = [
-  { href: '#servicos', key: 'nav.services' },
-  { href: '#projetos', key: 'nav.works' },
+const NAV: readonly { href: string; key: MessageKey; count?: number }[] = [
+  { href: '#servicos', key: 'nav.services', count: SERVICES.length },
+  { href: '#projetos', key: 'nav.works', count: WORKS.length },
   { href: '#processo', key: 'nav.process' },
   { href: '#contato', key: 'nav.contact' },
 ];
 
 export default function Header() {
   const t = useT();
+  const scramble = useScramble();
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
@@ -34,13 +38,33 @@ export default function Header() {
 
         <nav aria-label={t('nav.label')} className="ml-auto hidden md:block">
           <ul className="flex items-center gap-7 text-[0.95rem] text-ink-soft">
-            {NAV.map(({ href, key }) => (
-              <li key={href}>
-                <a href={href} className="transition-colors hover:text-ink">
-                  {t(key)}
-                </a>
-              </li>
-            ))}
+            {NAV.map(({ href, key, count }) => {
+              const label = t(key);
+              return (
+                <li key={href}>
+                  <a
+                    href={href}
+                    aria-label={count ? `${label} (${count})` : label}
+                    onMouseEnter={(e) =>
+                      scramble(e.currentTarget.querySelector('[data-text]'))
+                    }
+                    className="inline-flex items-start transition-colors hover:text-ink"
+                  >
+                    <span key={label} data-text={label} aria-hidden>
+                      {label}
+                    </span>
+                    {count ? (
+                      <sup
+                        aria-hidden
+                        className="mt-0.5 ml-0.5 text-[0.65rem] font-medium tabular-nums text-accent"
+                      >
+                        {count}
+                      </sup>
+                    ) : null}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
