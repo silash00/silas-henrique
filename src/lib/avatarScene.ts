@@ -63,22 +63,32 @@ export async function createAvatarScene(
   colorUrl: string,
   depthUrl: string
 ): Promise<AvatarScene> {
-  const loader = new TextureLoader();
-  const [color, depth] = await Promise.all([
-    loader.loadAsync(colorUrl),
-    loader.loadAsync(depthUrl),
-  ]);
+  // Create the renderer first: without WebGL this throws before any texture
+  // is downloaded. Antialiasing does nothing for a single cut-out quad.
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x000000, 0);
+
+  let color: Texture;
+  let depth: Texture;
+  try {
+    const loader = new TextureLoader();
+    [color, depth] = await Promise.all([
+      loader.loadAsync(colorUrl),
+      loader.loadAsync(depthUrl),
+    ]);
+  } catch (error) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw error;
+  }
   // Raw texel values in, raw values out: the image is already display-ready
-  for (const texture of [color, depth] as Texture[]) {
+  for (const texture of [color, depth]) {
     texture.colorSpace = NoColorSpace;
   }
 
   const image = color.image as { width: number; height: number };
   const aspect = image.width / image.height;
-
-  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 0);
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 10);
@@ -122,6 +132,7 @@ export async function createAvatarScene(
       color.dispose();
       depth.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

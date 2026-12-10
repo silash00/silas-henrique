@@ -21,10 +21,10 @@ export default function Hero() {
   const t = useT();
   const { locale } = useLocale();
 
+  // Headline split re-runs on locale change so the new copy is re-split
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-
       mm.add(MOTION_OK, () => {
         SplitText.create('[data-hero-title]', {
           type: 'lines',
@@ -40,28 +40,48 @@ export default function Hero() {
               delay: 0.1,
             }),
         });
+      });
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [locale], revertOnUpdate: true }
+  );
 
+  // Entrance runs once. The intro and avatar (LCP candidates) only rise and
+  // never start invisible, so they count as painted right away; the CTA row
+  // and caption fade in.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.from('[data-hero-rise]', {
+          y: 18,
+          duration: 1,
+          stagger: 0.08,
+          ease: 'expo.out',
+        });
         gsap.from('[data-hero-fade]', {
           y: 18,
           autoAlpha: 0,
           duration: 1,
           stagger: 0.08,
           ease: 'expo.out',
-          delay: 0.45,
+          delay: 0.3,
         });
       });
-
       return () => mm.revert();
     },
-    // Re-run on locale change so the headline is re-split with the new copy
-    { scope: root, dependencies: [locale], revertOnUpdate: true }
+    { scope: root }
   );
 
-  // Layout shifts after the photo/fonts settle should refresh scroll positions
-  useGSAP(() => {
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 600);
-    return () => window.clearTimeout(id);
-  });
+  // Fonts, images and copy changes (PT/EN) move everything below the hero;
+  // recompute every scroll-driven animation once things settle
+  useGSAP(
+    () => {
+      const id = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+      return () => window.clearTimeout(id);
+    },
+    { dependencies: [locale] }
+  );
 
   return (
     <section
@@ -83,7 +103,7 @@ export default function Hero() {
             </h1>
 
             <p
-              data-hero-fade
+              data-hero-rise
               className="mt-8 max-w-[52ch] text-lg leading-relaxed text-ink-soft md:text-xl md:leading-relaxed"
             >
               {t('hero.intro')}
@@ -112,7 +132,7 @@ export default function Hero() {
           </div>
 
           <figure className="mx-auto w-full max-w-[22rem] sm:max-w-md lg:col-span-5 lg:max-w-none">
-            <div data-hero-fade className="aspect-[4/5]">
+            <div data-hero-rise className="aspect-[4/5]">
               <Avatar3D
                 src={AVATAR}
                 depthSrc={AVATAR_DEPTH}

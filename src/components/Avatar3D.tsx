@@ -44,6 +44,10 @@ const ORBIT: readonly {
 ];
 
 const PERSPECTIVE = 1100;
+/** With no pointer or scroll for this long, the figure settles and the loop stops. */
+const IDLE_STOP_MS = 8000;
+/** Extra wait after window load before fetching three.js. */
+const UPGRADE_DELAY_MS = 1200;
 
 /**
  * The 3D avatar turns toward the pointer (or sways on its own when idle)
@@ -76,16 +80,21 @@ export default function Avatar3D({
 
     let width = box.clientWidth;
     let height = box.clientHeight;
+    let rect = box.getBoundingClientRect();
     let visible = true;
     let frame = 0;
+    let lastFrameAt = 0;
+    let clock = 0; // animation time, paused while asleep so nothing jumps
     let rotY = 0;
     let rotX = 0;
     let targetY = 0;
     let targetX = 0;
     let lastPointerAt = -Infinity;
+    let lastActivityAt = performance.now();
     let scrollTurn = 0;
     let scene: AvatarScene | null = null;
     let cancelled = false;
+    const tileState = ORBIT.map(() => ({ opacity: '', zIndex: '' }));
 
     const project = (x: number, y: number, z: number) => {
       const cosY = Math.cos(rotY);
@@ -100,7 +109,7 @@ export default function Avatar3D({
       return { x: width / 2 + x1 * s, y: height / 2 + y1 * s, z: z2, s };
     };
 
-    const render = (time: number) => {
+    const render = () => {
       if (scene) scene.render(rotY, rotX);
       else
         image.style.transform = `perspective(${PERSPECTIVE}px) rotateY(${rotY}rad) rotateX(${rotX}rad)`;
@@ -110,10 +119,8 @@ export default function Avatar3D({
         const el = tileRefs.current[i];
         if (!el) return;
         const angle =
-          (i / ORBIT.length) * Math.PI * 2 +
-          (reduced ? 0 : time * 0.00012) +
-          scrollTurn;
-        const bob = reduced ? 0 : Math.sin(time * 0.0009 + i) * 6;
+          (i / ORBIT.length) * Math.PI * 2 + clock * 0.00012 + scrollTurn;
+        const bob = reduced ? 0 : Math.sin(clock * 0.0009 + i) * 6;
         const p = project(
           Math.cos(angle) * radius,
           tile.y * height + bob,
@@ -121,32 +128,62 @@ export default function Avatar3D({
         );
         const front = p.z > 0;
         el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0) translate(-50%, -50%) scale(${p.s * 0.9})`;
-        el.style.opacity = String(front ? 1 : 0.3 + 0.4 * (1 + p.z / radius));
-        el.style.zIndex = front ? '3' : '1';
+        // Only touch opacity / z-index when they actually change
+        const opacity = front
+          ? '1'
+          : (0.3 + 0.4 * (1 + p.z / radius)).toFixed(2);
+        const zIndex = front ? '3' : '1';
+        const state = tileState[i];
+        if (state.opacity !== opacity)
+          el.style.opacity = state.opacity = opacity;
+        if (state.zIndex !== zIndex) el.style.zIndex = state.zIndex = zIndex;
       });
     };
 
     const step = (time: number) => {
-      // Follow the pointer, or sway gently once it has been idle a while
+      clock += Math.min(time - (lastFrameAt || time), 100);
+      lastFrameAt = time;
+
+      // Follow the pointer; sway gently once it has been idle a while; after
+      // a longer quiet spell, settle to rest and stop the loop entirely
+      const asleep = time - lastActivityAt > IDLE_STOP_MS;
       const idle = time - lastPointerAt > 2200;
-      const goalY = idle ? Math.sin(time * 0.0005) * 0.22 : targetY;
-      const goalX = idle ? Math.sin(time * 0.0003) * 0.05 : targetX;
+      const goalY = asleep
+        ? 0
+        : idle
+          ? Math.sin(clock * 0.0005) * 0.22
+          : targetY;
+      const goalX = asleep
+        ? 0
+        : idle
+          ? Math.sin(clock * 0.0003) * 0.05
+          : targetX;
       rotY += (goalY - rotY) * 0.06;
       rotX += (goalX - rotX) * 0.06;
-      render(time);
-      frame = visible ? requestAnimationFrame(step) : 0;
+      render();
+
+      const settled =
+        asleep && Math.abs(rotY) < 0.002 && Math.abs(rotX) < 0.002;
+      frame = visible && !settled ? requestAnimationFrame(step) : 0;
+      if (!frame) lastFrameAt = 0;
     };
 
     const start = () => {
-      if (reduced) render(0);
+      if (reduced) render();
       else if (!frame && visible) frame = requestAnimationFrame(step);
+    };
+
+    const wake = () => {
+      lastActivityAt = performance.now();
+      start();
     };
 
     const resizeObserver = new ResizeObserver(([entry]) => {
       width = entry.contentRect.width;
       height = entry.contentRect.height;
+      rect = box.getBoundingClientRect();
       scene?.resize(width, height);
-      if (reduced) render(0);
+      if (reduced) render();
     });
     resizeObserver.observe(box);
 
@@ -156,8 +193,12 @@ export default function Avatar3D({
     });
     visibilityObserver.observe(box);
 
+    // Cache the box position on scroll instead of measuring per pointer move
+    const onScroll = () => {
+      rect = box.getBoundingClientRect();
+    };
+
     const onPointerMove = (e: PointerEvent) => {
-      const rect = box.getBoundingClientRect();
       const nx =
         (e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2);
       const ny =
@@ -165,27 +206,44 @@ export default function Avatar3D({
       targetY = Math.max(-1, Math.min(1, nx)) * 0.4;
       targetX = Math.max(-1, Math.min(1, ny)) * -0.12;
       lastPointerAt = performance.now();
+      wake();
     };
 
     let trigger: ScrollTrigger | undefined;
     if (!reduced) {
       window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
       trigger = ScrollTrigger.create({
         trigger: box,
         start: 'top top',
         end: 'bottom top',
         onUpdate: (self) => {
           scrollTurn = self.progress * Math.PI;
+          wake();
         },
       });
     }
 
     start();
 
-    // Upgrade to the WebGL parallax once the page has settled
+    // WebGL parallax is an enhancement for pointer devices with headroom:
+    // touch screens have no cursor to drive it, and Save-Data / low-memory
+    // devices keep the lighter CSS tilt.
+    const connection = (
+      navigator as Navigator & { connection?: { saveData?: boolean } }
+    ).connection;
+    const memory = (navigator as Navigator & { deviceMemory?: number })
+      .deviceMemory;
+    const canUpgrade =
+      !reduced &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !connection?.saveData &&
+      !(memory !== undefined && memory <= 2);
+
     const upgrade = async () => {
       try {
         const { createAvatarScene } = await import('../lib/avatarScene');
+        if (cancelled) return;
         const ready = await createAvatarScene(canvas, src, depthSrc);
         if (cancelled) {
           ready.dispose();
@@ -195,36 +253,59 @@ export default function Avatar3D({
         scene = ready;
         canvas.style.opacity = '1';
         image.style.opacity = '0';
+        render();
       } catch {
         // No WebGL (or a load error): the CSS-tilted image stays in place
       }
     };
+
+    // Wait for the page load, then a beat for the hero entrance, then idle
+    // time, so the three.js chunk never competes with the first paint
+    let delayId = 0;
     let idleId = 0;
-    if (!reduced) {
-      idleId =
-        typeof window.requestIdleCallback === 'function'
-          ? window.requestIdleCallback(() => void upgrade(), { timeout: 2000 })
-          : window.setTimeout(() => void upgrade(), 600);
+    const schedule = () => {
+      delayId = window.setTimeout(() => {
+        idleId =
+          typeof window.requestIdleCallback === 'function'
+            ? window.requestIdleCallback(() => void upgrade(), {
+                timeout: 2000,
+              })
+            : window.setTimeout(() => void upgrade(), 0);
+      }, UPGRADE_DELAY_MS);
+    };
+    if (canUpgrade) {
+      if (document.readyState === 'complete') schedule();
+      else window.addEventListener('load', schedule, { once: true });
     }
 
     return () => {
       cancelled = true;
+      window.removeEventListener('load', schedule);
+      window.clearTimeout(delayId);
       if (typeof window.cancelIdleCallback === 'function') {
         window.cancelIdleCallback(idleId);
       } else {
         window.clearTimeout(idleId);
       }
       scene?.dispose();
+      // Hand the box back to the plain image
+      canvas.style.opacity = '0';
+      image.style.opacity = '';
+      image.style.transform = '';
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('scroll', onScroll);
       trigger?.kill();
     };
   }, [src, depthSrc]);
 
   return (
-    <div ref={boxRef} className={`relative h-full w-full ${className}`}>
+    <div
+      ref={boxRef}
+      className={`relative h-full w-full touch-pan-y ${className}`}
+    >
       {/* Soft glow behind the figure, in the accent colour */}
       <div
         aria-hidden
