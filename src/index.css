@@ -9,30 +9,15 @@
 }
 
 /*
- * Palette — "Jellyfish"
- * Stout            #110B0B  ink (light) / ground (dark)
- * Dynamite Red     #E02E0B  accent fills: buttons, markers, portrait
- * Jack and Coke    #941108  accent text (light), contact slab
- * Vampiric Council #5A0E0B  secondary text (light)
- * Mimolette Orange #EE8814  accent text (dark), slab headline
- * Artichoke Heart  #E3D28A  surfaces (light) / ink (dark)
+ * Palette — "Jellyfish" (dark only)
+ * Stout            #110B0B  ground
+ * Artichoke Heart  #E3D28A  ink
+ * Dynamite Red     #E02E0B  accent fills: buttons, markers, glow
+ * Jack and Coke    #941108  contact slab
+ * Mimolette Orange #EE8814  accent text, slab headline
+ * Vampiric Council #5A0E0B  (in the avatar's gradient map)
  */
 :root {
-  --paper: #f1e7b8;
-  --surface: #e3d28a;
-  --ink: #110b0b;
-  --ink-soft: #5a0e0b;
-  --line: #c4ae6e;
-  --accent: #e02e0b;
-  --accent-fg: #ffffff;
-  --accent-text: #941108;
-  --slab: #941108;
-  --slab-fg: #e3d28a;
-  --slab-title: #ee8814;
-  color-scheme: light;
-}
-
-.dark {
   --paper: #110b0b;
   --surface: #1f1311;
   --ink: #e3d28a;

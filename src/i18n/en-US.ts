@@ -2,8 +2,6 @@ import type { Messages } from './pt-BR';
 
 export const enUS = {
   'locale.toggle': 'Language',
-  'theme.toDark': 'Switch to dark theme',
-  'theme.toLight': 'Switch to light theme',
   skip: 'Skip to content',
 
   'seo.title': 'Silas Henrique — Front-End & Creative Developer',

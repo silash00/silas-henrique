@@ -1,7 +1,5 @@
 export const ptBR = {
   'locale.toggle': 'Idioma',
-  'theme.toDark': 'Ativar tema escuro',
-  'theme.toLight': 'Ativar tema claro',
   skip: 'Pular para o conteúdo',
 
   'seo.title': 'Silas Henrique — Desenvolvedor Front-End e Creative Developer',

@@ -1,7 +1,6 @@
 import { FaWhatsapp } from 'react-icons/fa6';
 import Container from '../Container';
 import LocaleToggle from '../LocaleToggle';
-import ThemeToggle from '../ThemeToggle';
 import { pitch } from '../../data/pitch';
 import { SERVICES } from '../../data/services';
 import { WORKS } from '../../data/works';
@@ -70,7 +69,6 @@ export default function Header() {
 
         <div className="ml-auto flex items-center gap-1 md:ml-2">
           <LocaleToggle />
-          <ThemeToggle />
           <a
             href={pitch.whatsapp}
             target="_blank"
