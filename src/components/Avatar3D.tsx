@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import type { IconType } from 'react-icons';
 import {
   SiFigma,
@@ -17,16 +17,27 @@ type Avatar3DProps = {
   className?: string;
 };
 
+/** Palette tones the tiles are tinted with. */
+const TONES = {
+  red: 'var(--accent)',
+  orange: 'var(--accent-text)',
+  sand: 'var(--ink)',
+} as const;
+
 /** Tiles orbiting the figure; `y` is the orbit height as a share of the box. */
-const ORBIT: readonly { Icon: IconType; y: number }[] = [
-  { Icon: SiReact, y: -0.34 },
-  { Icon: SiTypescript, y: 0.04 },
-  { Icon: SiNextdotjs, y: -0.14 },
-  { Icon: SiTailwindcss, y: 0.24 },
-  { Icon: SiFigma, y: 0.38 },
-  { Icon: SiGithub, y: -0.26 },
-  { Icon: LuCoffee, y: 0.14 },
-  { Icon: LuHeadphones, y: -0.04 },
+const ORBIT: readonly {
+  Icon: IconType;
+  y: number;
+  tone: keyof typeof TONES;
+}[] = [
+  { Icon: SiReact, y: -0.34, tone: 'orange' },
+  { Icon: SiTypescript, y: 0.04, tone: 'red' },
+  { Icon: SiNextdotjs, y: -0.14, tone: 'sand' },
+  { Icon: SiTailwindcss, y: 0.24, tone: 'orange' },
+  { Icon: SiFigma, y: 0.38, tone: 'red' },
+  { Icon: SiGithub, y: -0.26, tone: 'sand' },
+  { Icon: LuCoffee, y: 0.14, tone: 'orange' },
+  { Icon: LuHeadphones, y: -0.04, tone: 'red' },
 ];
 
 const PERSPECTIVE = 1100;
@@ -181,15 +192,15 @@ export default function Avatar3D({
         fetchPriority="high"
         className="absolute inset-0 z-[2] h-full w-full object-contain will-change-transform"
       />
-      {ORBIT.map(({ Icon }, i) => (
+      {ORBIT.map(({ Icon, tone }, i) => (
         <span
           key={i}
           ref={(el) => {
             tileRefs.current[i] = el;
           }}
           aria-hidden
-          style={{ opacity: 0 }}
-          className="pointer-events-none absolute top-0 left-0 inline-flex size-10 items-center justify-center rounded-xl border border-line bg-surface/80 text-ink-soft backdrop-blur-sm will-change-transform sm:size-12"
+          style={{ opacity: 0, '--tile': TONES[tone] } as CSSProperties}
+          className="pointer-events-none absolute top-0 left-0 inline-flex size-10 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--tile)_55%,transparent)] bg-[color-mix(in_srgb,var(--tile)_14%,var(--paper))] text-[var(--tile)] shadow-[0_0_28px_-6px_color-mix(in_srgb,var(--tile)_60%,transparent)] will-change-transform sm:size-12"
         >
           <Icon className="size-5 sm:size-6" />
         </span>
