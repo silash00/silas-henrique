@@ -10,9 +10,12 @@ import {
 } from 'react-icons/si';
 import { LuCoffee, LuHeadphones } from 'react-icons/lu';
 import { ScrollTrigger } from '../lib/gsap';
+import type { AvatarScene } from '../lib/avatarScene';
 
 type Avatar3DProps = {
   src: string;
+  /** Greyscale depth map (light = near) for the WebGL parallax version. */
+  depthSrc: string;
   label: string;
   className?: string;
 };
@@ -43,22 +46,29 @@ const ORBIT: readonly {
 const PERSPECTIVE = 1100;
 
 /**
- * The 3D avatar tilts toward the pointer (or sways on its own when idle)
+ * The 3D avatar turns toward the pointer (or sways on its own when idle)
  * while tool tiles orbit around it in depth; scrolling turns the orbit.
+ *
+ * It starts as a CSS-tilted image. Once the page is idle, a WebGL scene
+ * (three.js, loaded on demand) takes over and displaces the image by its
+ * depth map for real parallax. Reduced motion or no WebGL keeps the image.
  */
 export default function Avatar3D({
   src,
+  depthSrc,
   label,
   className = '',
 }: Avatar3DProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const tileRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
     const box = boxRef.current;
     const image = imageRef.current;
-    if (!box || !image) return;
+    const canvas = canvasRef.current;
+    if (!box || !image || !canvas) return;
 
     const reduced = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -74,6 +84,8 @@ export default function Avatar3D({
     let targetX = 0;
     let lastPointerAt = -Infinity;
     let scrollTurn = 0;
+    let scene: AvatarScene | null = null;
+    let cancelled = false;
 
     const project = (x: number, y: number, z: number) => {
       const cosY = Math.cos(rotY);
@@ -89,7 +101,9 @@ export default function Avatar3D({
     };
 
     const render = (time: number) => {
-      image.style.transform = `perspective(${PERSPECTIVE}px) rotateY(${rotY}rad) rotateX(${rotX}rad)`;
+      if (scene) scene.render(rotY, rotX);
+      else
+        image.style.transform = `perspective(${PERSPECTIVE}px) rotateY(${rotY}rad) rotateX(${rotX}rad)`;
 
       const radius = width * (width < 420 ? 0.42 : 0.52);
       ORBIT.forEach((tile, i) => {
@@ -131,6 +145,7 @@ export default function Avatar3D({
     const resizeObserver = new ResizeObserver(([entry]) => {
       width = entry.contentRect.width;
       height = entry.contentRect.height;
+      scene?.resize(width, height);
       if (reduced) render(0);
     });
     resizeObserver.observe(box);
@@ -167,14 +182,46 @@ export default function Avatar3D({
 
     start();
 
+    // Upgrade to the WebGL parallax once the page has settled
+    const upgrade = async () => {
+      try {
+        const { createAvatarScene } = await import('../lib/avatarScene');
+        const ready = await createAvatarScene(canvas, src, depthSrc);
+        if (cancelled) {
+          ready.dispose();
+          return;
+        }
+        ready.resize(width, height);
+        scene = ready;
+        canvas.style.opacity = '1';
+        image.style.opacity = '0';
+      } catch {
+        // No WebGL (or a load error): the CSS-tilted image stays in place
+      }
+    };
+    let idleId = 0;
+    if (!reduced) {
+      idleId =
+        typeof window.requestIdleCallback === 'function'
+          ? window.requestIdleCallback(() => void upgrade(), { timeout: 2000 })
+          : window.setTimeout(() => void upgrade(), 600);
+    }
+
     return () => {
+      cancelled = true;
+      if (typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      } else {
+        window.clearTimeout(idleId);
+      }
+      scene?.dispose();
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       trigger?.kill();
     };
-  }, []);
+  }, [src, depthSrc]);
 
   return (
     <div ref={boxRef} className={`relative h-full w-full ${className}`}>
@@ -190,7 +237,13 @@ export default function Avatar3D({
         width={687}
         height={900}
         fetchPriority="high"
-        className="absolute inset-0 z-[2] h-full w-full object-contain will-change-transform"
+        className="absolute inset-0 z-[2] h-full w-full object-contain transition-opacity duration-500 will-change-transform"
+      />
+      <canvas
+        ref={canvasRef}
+        aria-hidden
+        style={{ opacity: 0 }}
+        className="absolute inset-0 z-[2] h-full w-full transition-opacity duration-500"
       />
       {ORBIT.map(({ Icon, tone }, i) => (
         <span

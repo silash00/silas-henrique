@@ -10,6 +10,7 @@ Portfólio estático de [Silas Henrique](https://silashenrique.dev), construído
 | Build | Vite 8 |
 | Estilo | Tailwind CSS v4 (`@tailwindcss/vite`) |
 | Motion | GSAP (ScrollTrigger, SplitText) + `@gsap/react` |
+| 3D | three.js (avatar 2.5D com mapa de profundidade, carregado sob demanda) |
 | UI primitives | Headless UI |
 | Runtime | Node.js 24 (Active LTS) — ver `.nvmrc` |
 

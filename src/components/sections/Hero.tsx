@@ -14,6 +14,7 @@ import {
 } from '../../lib/gsap';
 
 const AVATAR = '/images/avatar-3d.webp';
+const AVATAR_DEPTH = '/images/avatar-3d-depth.webp';
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -112,7 +113,11 @@ export default function Hero() {
 
           <figure className="mx-auto w-full max-w-[22rem] sm:max-w-md lg:col-span-5 lg:max-w-none">
             <div data-hero-fade className="aspect-[4/5]">
-              <Avatar3D src={AVATAR} label={t('hero.portraitLabel')} />
+              <Avatar3D
+                src={AVATAR}
+                depthSrc={AVATAR_DEPTH}
+                label={t('hero.portraitLabel')}
+              />
             </div>
             <figcaption
               data-hero-fade
