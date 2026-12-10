@@ -22,6 +22,10 @@ export const ptBR = {
   'hero.cta.primary': 'Conversar no WhatsApp',
   'hero.cta.secondary': 'Ver projetos',
   'hero.photoAlt': 'Silas Henrique',
+  'hero.location': 'São Paulo',
+  'hero.portraitLabel': 'Retrato de Silas Henrique formado por pontos',
+  'hero.portraitHint': 'Passe o cursor sobre o retrato',
+  'hero.portraitHintTouch': 'Toque e arraste sobre o retrato',
 
   'services.title': 'O que eu faço',
   'services.intro':

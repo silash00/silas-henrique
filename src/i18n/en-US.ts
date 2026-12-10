@@ -24,6 +24,10 @@ export const enUS = {
   'hero.cta.primary': 'Chat on WhatsApp',
   'hero.cta.secondary': 'See projects',
   'hero.photoAlt': 'Silas Henrique',
+  'hero.location': 'São Paulo',
+  'hero.portraitLabel': 'Portrait of Silas Henrique made of dots',
+  'hero.portraitHint': 'Move your cursor over the portrait',
+  'hero.portraitHintTouch': 'Touch and drag over the portrait',
 
   'services.title': 'What I do',
   'services.intro':
