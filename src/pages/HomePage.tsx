@@ -1,23 +1,34 @@
-import ThemeToggle from '../components/ThemeToggle';
-import LocaleToggle from '../components/LocaleToggle';
-import MemphisPop from '../components/memphis/MemphisPop';
-import MemphisMore from '../components/memphis/MemphisMore';
-import MemphisContact from '../components/memphis/MemphisContact';
-import SeoJsonLd from '../components/memphis/SeoJsonLd';
+import Header from '../components/sections/Header';
+import Hero from '../components/sections/Hero';
+import Services from '../components/sections/Services';
+import Works from '../components/sections/Works';
+import About from '../components/sections/About';
+import Process from '../components/sections/Process';
+import Contact from '../components/sections/Contact';
+import Footer from '../components/sections/Footer';
+import SeoJsonLd from '../components/SeoJsonLd';
+import BlueprintGuides from '../components/BlueprintGuides';
+import ScrollRuler from '../components/ScrollRuler';
+import { useAwayTitle } from '../hooks/useAwayTitle';
 
 export default function HomePage() {
+  useAwayTitle();
+
   return (
-    <div className="memphis min-h-dvh">
+    <div id="top" className="min-h-dvh bg-paper text-ink">
       <SeoJsonLd />
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
-        <LocaleToggle />
-        <ThemeToggle />
-      </div>
+      <BlueprintGuides />
+      <ScrollRuler />
+      <Header />
       <main id="conteudo">
-        <MemphisPop />
-        <MemphisMore />
-        <MemphisContact />
+        <Hero />
+        <Services />
+        <Works />
+        <About />
+        <Process />
+        <Contact />
       </main>
+      <Footer />
     </div>
   );
 }

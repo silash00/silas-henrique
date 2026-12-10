@@ -17,21 +17,21 @@
     />
     <link rel="manifest" href="/favicon/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f2f1ef" />
+    <meta name="theme-color" content="#110b0b" />
     <link rel="canonical" href="https://silashenrique.dev/" />
-    <title>Silas Henrique — Desenvolvedor Front-End</title>
+    <title>Silas Henrique — Sites, lojas e automações | Front-end e creative developer</title>
     <meta
       name="description"
-      content="Portfólio de Silas Henrique: produtos digitais com React, TypeScript, automação e IA."
+      content="Silas Henrique, desenvolvedor front-end e creative developer freelance: sites, lojas, sistemas de pedido, automações e experiências interativas com animação."
     />
     <meta name="author" content="Silas Henrique" />
     <meta
       property="og:title"
-      content="Silas Henrique — Desenvolvedor Front-End"
+      content="Silas Henrique — Sites, lojas e automações | Front-end e creative developer"
     />
     <meta
       property="og:description"
-      content="Portfólio de Silas Henrique: produtos digitais com React, TypeScript, automação e IA."
+      content="Silas Henrique, desenvolvedor front-end e creative developer freelance: sites, lojas, sistemas de pedido, automações e experiências interativas com animação."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://silashenrique.dev/" />
@@ -39,22 +39,39 @@
     <meta property="og:locale:alternate" content="en_US" />
     <meta
       property="og:image"
-      content="https://silashenrique.dev/og-image.png"
+      content="https://silashenrique.dev/og-image-v2.jpg"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta
+      property="og:image:alt"
+      content="Silas Henrique, Front-End &amp; Creative Developer, ao lado do seu avatar 3D"
+    />
+    <meta property="og:site_name" content="Silas Henrique" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Silas Henrique — Desenvolvedor Front-End"
+      content="Silas Henrique — Sites, lojas e automações | Front-end e creative developer"
     />
     <meta
       name="twitter:description"
-      content="Portfólio de Silas Henrique: produtos digitais com React, TypeScript, automação e IA."
+      content="Silas Henrique, desenvolvedor front-end e creative developer freelance: sites, lojas, sistemas de pedido, automações e experiências interativas com animação."
     />
     <meta
       name="twitter:image"
-      content="https://silashenrique.dev/og-image.png"
+      content="https://silashenrique.dev/og-image-v2.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Silas Henrique, Front-End &amp; Creative Developer, ao lado do seu avatar 3D"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/avatar-3d.webp"
+      type="image/webp"
+      fetchpriority="high"
     />
     <link
       rel="preload"
@@ -63,35 +80,9 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="/fonts/inter-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      (function () {
-        const query = window.location.search.substring(1);
-        const target = query.split('&')[0].replace(/~and~/g, '&');
-
-        if (target) {
-          window.history.replaceState(
-            null,
-            null,
-            window.location.pathname.slice(0, -1) +
-              (target ? '/' + target : '') +
-              window.location.search
-                .replace('?' + query, '')
-                .replace(/\?&/, '?') +
-              window.location.hash
-          );
-        }
-      })();
-    </script>
   </body>
 </html>

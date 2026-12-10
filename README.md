@@ -9,7 +9,8 @@ Portfólio estático de [Silas Henrique](https://silashenrique.dev), construído
 | UI | React 19 + TypeScript |
 | Build | Vite 8 |
 | Estilo | Tailwind CSS v4 (`@tailwindcss/vite`) |
-| Motion | GSAP (`@gsap/react`) + Framer Motion |
+| Motion | GSAP (ScrollTrigger, SplitText) + `@gsap/react` |
+| 3D | three.js (avatar 2.5D com mapa de profundidade, carregado sob demanda) |
 | UI primitives | Headless UI |
 | Runtime | Node.js 24 (Active LTS) — ver `.nvmrc` |
 
@@ -55,4 +56,4 @@ Site em produção: [https://silashenrique.dev](https://silashenrique.dev)
 
 ## Versão
 
-Este repositório está na **v1.0.0** (`package.json`), correspondente à primeira versão estável do site (home Memphis, i18n, modal de trabalhos, SEO e CTA).
+Este repositório está na **v1.0.0** (`package.json`). O redesign profissional (paleta escura "Jellyfish", avatar 2.5D em three.js e animações com GSAP) entra como a próxima versão.
