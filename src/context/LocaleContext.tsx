@@ -4,9 +4,14 @@ import { messages, resolveLocaleFromNavigator } from '../i18n';
 
 const STORAGE_KEY = 'locale';
 
+// Storage can throw (blocked cookies, some webviews); the site must still load
 function readStoredLocale(): Locale | null {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored === 'pt-BR' || stored === 'en-US') return stored;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === 'pt-BR' || stored === 'en-US') return stored;
+  } catch {
+    // fall through to the browser language
+  }
   return null;
 }
 
@@ -28,15 +33,15 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);
-    localStorage.setItem(STORAGE_KEY, next);
-  };
-
-  const toggleLocale = () => {
-    setLocale(locale === 'pt-BR' ? 'en-US' : 'pt-BR');
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // the choice still applies for this visit
+    }
   };
 
   return (
-    <LocaleContext.Provider value={{ locale, setLocale, toggleLocale }}>
+    <LocaleContext.Provider value={{ locale, setLocale }}>
       {children}
     </LocaleContext.Provider>
   );
