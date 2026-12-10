@@ -3,6 +3,7 @@ import { FaWhatsapp } from 'react-icons/fa6';
 import Container from '../Container';
 import { pitch } from '../../data/pitch';
 import { useT } from '../../i18n/useT';
+import { useWhatsAppLink } from '../../hooks/useWhatsAppLink';
 import { useLocale } from '../../context/useLocale';
 import { gsap, MOTION_OK, SplitText, useGSAP } from '../../lib/gsap';
 
@@ -12,6 +13,7 @@ const linkClass =
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
   const t = useT();
+  const whatsapp = useWhatsAppLink();
   const { locale } = useLocale();
 
   useGSAP(
@@ -105,7 +107,7 @@ export default function Contact() {
 
             <div className="flex flex-col gap-6 lg:col-span-6 lg:items-end">
               <a
-                href={pitch.whatsapp}
+                href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-fit items-center gap-3 rounded-full bg-slab-fg px-7 py-4 text-lg font-medium text-slab transition-transform hover:-translate-y-0.5 active:translate-y-0"

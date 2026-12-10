@@ -2,8 +2,8 @@ import { useRef } from 'react';
 import { FaWhatsapp } from 'react-icons/fa6';
 import Container from '../Container';
 import Avatar3D from '../Avatar3D';
-import { pitch } from '../../data/pitch';
 import { useT } from '../../i18n/useT';
+import { useWhatsAppLink } from '../../hooks/useWhatsAppLink';
 import { useLocale } from '../../context/useLocale';
 import {
   gsap,
@@ -19,6 +19,7 @@ const AVATAR_DEPTH = '/images/avatar-3d-depth.webp';
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const t = useT();
+  const whatsapp = useWhatsAppLink();
   const { locale } = useLocale();
 
   // Headline split re-runs on locale change so the new copy is re-split
@@ -114,7 +115,7 @@ export default function Hero() {
               className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4"
             >
               <a
-                href={pitch.whatsapp}
+                href={whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 rounded-full bg-accent px-6 py-3.5 text-base font-medium text-accent-fg transition-[transform,background-color] hover:-translate-y-0.5 active:translate-y-0"

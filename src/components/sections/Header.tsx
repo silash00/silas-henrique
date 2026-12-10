@@ -1,11 +1,11 @@
 import { FaWhatsapp } from 'react-icons/fa6';
 import Container from '../Container';
 import LocaleToggle from '../LocaleToggle';
-import { pitch } from '../../data/pitch';
 import { SERVICES } from '../../data/services';
 import { WORKS } from '../../data/works';
 import { useScramble } from '../../hooks/useScramble';
 import { useT } from '../../i18n/useT';
+import { useWhatsAppLink } from '../../hooks/useWhatsAppLink';
 import type { MessageKey } from '../../i18n';
 
 const NAV: readonly { href: string; key: MessageKey; count?: number }[] = [
@@ -18,6 +18,7 @@ const NAV: readonly { href: string; key: MessageKey; count?: number }[] = [
 
 export default function Header() {
   const t = useT();
+  const whatsapp = useWhatsAppLink();
   const scramble = useScramble();
 
   return (
@@ -71,7 +72,7 @@ export default function Header() {
         <div className="ml-auto flex items-center gap-1 md:ml-2">
           <LocaleToggle />
           <a
-            href={pitch.whatsapp}
+            href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="ml-2 hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-accent-fg sm:inline-flex"
