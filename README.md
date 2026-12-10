@@ -55,4 +55,4 @@ Site em produção: [https://silashenrique.dev](https://silashenrique.dev)
 
 ## Versão
 
-Este repositório está na **v1.0.0** (`package.json`), correspondente à primeira versão estável do site (home Memphis, i18n, modal de trabalhos, SEO e CTA).
+Este repositório está na **v1.0.0** (`package.json`). O redesign profissional (paleta escura, retrato interativo e animações com GSAP) entra como a próxima versão.
