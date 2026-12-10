@@ -53,40 +53,43 @@ export const ptBR = {
   'process.launch.body':
     'Publico, mostro como usar e acompanho os primeiros dias no ar.',
 
-  'works.title': 'Trabalhos recentes',
+  'works.title': 'Projetos recentes',
   'works.intro':
-    'Projetos que nasceram de problemas reais e foram transformados em soluções digitais.',
+    'Cada um começou com um problema concreto de quem me contratou.',
 
-  'works.loop.name': 'loöp — Site institucional para agência criativa',
+  'works.loop.name': 'loöp',
+  'works.loop.kind': 'Site institucional para agência criativa',
   'works.loop.blurb':
     'Uma vitrine digital à altura de uma agência criativa: rápida, fluida e totalmente editável sem tocar em código.',
   'works.loop.detail':
     'Site institucional da agência loöp como experiência headless: a equipe monta páginas com blocos reutilizáveis (slices), publica na hora e mantém identidade forte com motion, Lottie e carrosséis — com preview, revalidação via webhook, SEO e OpenGraph desde a base.',
 
-  'works.essencia.name':
-    'Essência Burguer — Plataforma de pedidos para evento beneficente',
+  'works.essencia.name': 'Essência Burguer',
+  'works.essencia.kind': 'Sistema de pedidos para evento beneficente',
   'works.essencia.blurb':
     'Transformei a venda manual de um evento de igreja em um fluxo de pedido completo, com pagamento PIX e organização automática — feito para o voluntário e para o cliente.',
   'works.essencia.detail':
     'Aplicação de pedidos para ação beneficente: fluxo em etapas com validação, PIX Copia e Cola gerado no app (BR Code EMV), endereço via CEP, entrega/retirada e registro automático em planilha com confirmação no WhatsApp — menos erro, mais tempo para os voluntários.',
 
-  'works.icp.name': 'ICP Store — Vitrine de produtos com checkout via WhatsApp',
+  'works.icp.name': 'ICP Store',
+  'works.icp.kind': 'Vitrine de moda com pedido pelo WhatsApp',
   'works.icp.blurb':
     'Uma loja onde vender é conversar: o cliente desliza pelos produtos e, com um toque, já está falando com o vendedor no WhatsApp.',
   'works.icp.detail':
     'Vitrine para marca de moda cristã sem carrinho burocrático: carrossel em tela cheia, filtro por categoria, links compartilháveis por produto e o botão “Quero esse!” abrindo o WhatsApp com a mensagem pronta — do interesse à conversa em um toque.',
 
-  'works.jd.name': 'JD Ergonomia — Landing page de consultoria em ergonomia',
+  'works.jd.name': 'JD Ergonomia',
+  'works.jd.kind': 'Landing page de consultoria em ergonomia',
   'works.jd.blurb':
     'Uma página que traduz credibilidade técnica em confiança — e transforma visitante em lead qualificado.',
   'works.jd.detail':
     'Landing de consultoria em ergonomia ocupacional: narrativa de conversão (serviços, benefícios, depoimentos, contato), autoridade com base em NR-01/NR-17 e formulário que persiste leads no backend com feedback em tempo real — design responsivo e revelações no scroll.',
 
-  'works.cta.linkedin': 'Ver no LinkedIn →',
-  'works.cta.email': 'Falar sobre este projeto →',
-  'works.cta.live': 'Ver projeto →',
+  'works.builtWith': 'Feito com',
+  'works.details': 'Ver detalhes',
+  'works.cta.live': 'Abrir site',
   'works.modal.close': 'Fechar',
-  'works.modal.open': 'Abrir detalhes do projeto',
+  'works.modal.open': 'Ver detalhes do projeto',
 
   'contact.title': 'Vamos conversar.',
   'contact.intro':
