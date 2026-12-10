@@ -11,6 +11,7 @@ export const ptBR = {
   'nav.label': 'Principal',
   'nav.services': 'Serviços',
   'nav.works': 'Projetos',
+  'nav.about': 'Sobre',
   'nav.process': 'Como trabalho',
   'nav.contact': 'Contato',
   'nav.cta': 'WhatsApp',
@@ -41,6 +42,24 @@ export const ptBR = {
     'Animações guiadas pelo scroll, microinterações e efeitos visuais que fazem a marca ser lembrada, sem deixar o site lento.',
   'services.thisSite': 'este site',
   'services.examples': 'Exemplos',
+
+  'about.title': 'Sobre',
+  'about.lead':
+    'Comecei no design gráfico e hoje sou engenheiro de software. Meu trabalho nasce dessa mistura: interfaces bonitas que funcionam de verdade.',
+  'about.body1':
+    'Trabalho com front-end desde 2019. Fui desenvolvedor sênior na Digipix por mais de quatro anos, criando e-commerces com React e Next.js, e hoje sou engenheiro de software na ClickBus.',
+  'about.body2':
+    'Como freelancer, levo para pequenos negócios, agências e marcas o mesmo cuidado com performance, testes e boas práticas que uso em times grandes.',
+  'about.linkedin': 'Ver trajetória completa no LinkedIn',
+  'about.timeline': 'Trajetória',
+  'about.t2012':
+    'Designer gráfico em agência e início da graduação em design digital',
+  'about.t2015':
+    'Analista de sistemas na Digipix, entre design, produto e tecnologia',
+  'about.t2018': 'Formação em experiência do usuário (UX) na Mergo',
+  'about.t2019': 'Primeiro cargo como desenvolvedor front-end',
+  'about.t2021': 'Desenvolvedor front-end sênior, com foco em e-commerce',
+  'about.t2025': 'Engenheiro de software na ClickBus',
 
   'process.title': 'Como trabalho',
   'process.intro':

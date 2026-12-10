@@ -11,6 +11,7 @@ import type { MessageKey } from '../../i18n';
 const NAV: readonly { href: string; key: MessageKey; count?: number }[] = [
   { href: '#servicos', key: 'nav.services', count: SERVICES.length },
   { href: '#projetos', key: 'nav.works', count: WORKS.length },
+  { href: '#sobre', key: 'nav.about' },
   { href: '#processo', key: 'nav.process' },
   { href: '#contato', key: 'nav.contact' },
 ];

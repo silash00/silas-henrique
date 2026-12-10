@@ -13,6 +13,7 @@ export const enUS = {
   'nav.label': 'Main',
   'nav.services': 'Services',
   'nav.works': 'Work',
+  'nav.about': 'About',
   'nav.process': 'How I work',
   'nav.contact': 'Contact',
   'nav.cta': 'WhatsApp',
@@ -43,6 +44,24 @@ export const enUS = {
     'Scroll-driven animation, micro-interactions, and visual effects that make a brand memorable without slowing the site down.',
   'services.thisSite': 'this site',
   'services.examples': 'Examples',
+
+  'about.title': 'About',
+  'about.lead':
+    'I started in graphic design and became a software engineer. My work comes from that mix: beautiful interfaces that actually work.',
+  'about.body1':
+    'I’ve worked in front-end since 2019. I spent over four years as a senior developer at Digipix building e-commerce with React and Next.js, and today I’m a software engineer at ClickBus.',
+  'about.body2':
+    'As a freelancer, I bring small businesses, agencies, and brands the same care for performance, testing, and good practices I use on large teams.',
+  'about.linkedin': 'See my full background on LinkedIn',
+  'about.timeline': 'Background',
+  'about.t2012':
+    'Graphic designer at an agency, and the start of a digital design degree',
+  'about.t2015':
+    'Systems analyst at Digipix, between design, product, and technology',
+  'about.t2018': 'User experience (UX) training at Mergo',
+  'about.t2019': 'First role as a front-end developer',
+  'about.t2021': 'Senior front-end developer focused on e-commerce',
+  'about.t2025': 'Software engineer at ClickBus',
 
   'process.title': 'How I work',
   'process.intro':
