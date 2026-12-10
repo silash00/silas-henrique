@@ -90,7 +90,7 @@ export default function Works() {
               <li
                 key={work.id}
                 id={`projeto-${work.id}`}
-                className="grid scroll-mt-24 gap-8 border-t border-dashed border-line py-12 first:border-t-0 first:pt-0 last:pb-0 md:py-16 lg:grid-cols-12 lg:gap-12"
+                className="grid gap-8 border-t border-dashed border-line py-12 first:border-t-0 first:pt-0 last:pb-0 md:py-16 lg:grid-cols-12 lg:gap-12"
               >
                 <button
                   type="button"
@@ -125,7 +125,8 @@ export default function Works() {
 
                 <div className="flex flex-col lg:col-span-4 lg:pt-1">
                   <p className="text-sm font-medium text-accent-text">
-                    <span key={t(work.kindKey)} data-work-kind>
+                    <span className="sr-only">{t(work.kindKey)}</span>
+                    <span key={t(work.kindKey)} aria-hidden data-work-kind>
                       {t(work.kindKey)}
                     </span>
                   </p>
@@ -152,7 +153,7 @@ export default function Works() {
                         href={work.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-sm font-medium underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+                        className="inline-flex items-center gap-1 text-sm font-medium underline decoration-ink-soft underline-offset-4 transition-colors hover:decoration-accent"
                       >
                         {t('works.cta.live')}
                         <LuArrowUpRight aria-hidden className="size-4" />

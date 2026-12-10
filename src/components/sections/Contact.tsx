@@ -7,7 +7,7 @@ import { useLocale } from '../../context/useLocale';
 import { gsap, MOTION_OK, SplitText, useGSAP } from '../../lib/gsap';
 
 const linkClass =
-  'font-medium underline decoration-slab-fg/40 underline-offset-4 transition-colors hover:decoration-slab-fg';
+  'font-medium underline decoration-slab-fg/70 underline-offset-4 transition-colors hover:decoration-slab-fg';
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);

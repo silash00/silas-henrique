@@ -73,7 +73,7 @@ export default function About() {
             href={pitch.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-1 text-base font-medium underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+            className="mt-8 inline-flex items-center gap-1 text-base font-medium underline decoration-ink-soft underline-offset-4 transition-colors hover:decoration-accent"
           >
             {t('about.linkedin')}
             <LuArrowUpRight aria-hidden className="size-4" />

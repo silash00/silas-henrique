@@ -2,9 +2,9 @@ import { useLocale } from '../context/useLocale';
 import { useT } from '../i18n/useT';
 import type { Locale } from '../context/locale';
 
-const OPTIONS: readonly { code: Locale; label: string }[] = [
-  { code: 'pt-BR', label: 'PT' },
-  { code: 'en-US', label: 'EN' },
+const OPTIONS: readonly { code: Locale; label: string; name: string }[] = [
+  { code: 'pt-BR', label: 'PT', name: 'Português' },
+  { code: 'en-US', label: 'EN', name: 'English' },
 ];
 
 export default function LocaleToggle() {
@@ -17,7 +17,7 @@ export default function LocaleToggle() {
       aria-label={t('locale.toggle')}
       className="inline-flex items-center rounded-full p-0.5 text-sm"
     >
-      {OPTIONS.map(({ code, label }) => {
+      {OPTIONS.map(({ code, label, name }) => {
         const active = locale === code;
         return (
           <button
@@ -30,7 +30,9 @@ export default function LocaleToggle() {
               active ? 'bg-surface text-ink' : 'text-ink-soft hover:text-ink'
             }`}
           >
+            {/* Name stays "PT Português": contains the visible label (WCAG 2.5.3) */}
             {label}
+            <span className="sr-only"> {name}</span>
           </button>
         );
       })}

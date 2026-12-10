@@ -75,8 +75,14 @@ body {
 }
 
 /* Header anchors land below the sticky header */
-section[id] {
-  scroll-margin-top: 5rem;
+/* Anchor jumps and keyboard focus scroll clear of the sticky header */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* On the contact slab the accent ring has too little contrast; use sand */
+[data-slab] :focus-visible {
+  outline-color: var(--slab-fg);
 }
 
 @media (prefers-reduced-motion: no-preference) {

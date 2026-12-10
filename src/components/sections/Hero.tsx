@@ -124,7 +124,7 @@ export default function Hero() {
               </a>
               <a
                 href="#projetos"
-                className="text-base font-medium text-ink underline decoration-line decoration-2 underline-offset-[6px] transition-colors hover:decoration-accent"
+                className="text-base font-medium text-ink underline decoration-ink-soft decoration-2 underline-offset-[6px] transition-colors hover:decoration-accent"
               >
                 {t('hero.cta.secondary')}
               </a>
@@ -141,7 +141,7 @@ export default function Hero() {
             </div>
             <figcaption
               data-hero-fade
-              className="mt-3 flex items-center gap-3 text-xs text-ink-soft"
+              className="mt-3 flex items-center gap-3 text-xs text-ink-soft motion-reduce:hidden"
             >
               <span aria-hidden className="rule-dashed h-px w-8" />
               <span className="[@media(hover:none)]:hidden">

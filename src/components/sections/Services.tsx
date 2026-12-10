@@ -44,7 +44,7 @@ export default function Services() {
                       {i > 0 && ', '}
                       <a
                         href={example.href}
-                        className="font-medium text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-accent"
+                        className="font-medium text-ink underline decoration-ink-soft underline-offset-4 transition-colors hover:decoration-accent"
                       >
                         {'labelKey' in example
                           ? t(example.labelKey)
