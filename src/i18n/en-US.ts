@@ -2,24 +2,28 @@ import type { Messages } from './pt-BR';
 
 export const enUS = {
   'locale.toggle': 'Language',
-  'theme.toggle': 'Theme',
+  'theme.toDark': 'Switch to dark theme',
+  'theme.toLight': 'Switch to light theme',
+  skip: 'Skip to content',
 
-  'seo.title': 'Silas Henrique — Front-End Developer',
+  'seo.title': 'Silas Henrique — Freelance Front-End Developer',
   'seo.description':
-    'Silas Henrique portfolio: digital products with React, TypeScript, automation, and AI.',
+    'Silas Henrique, freelance front-end developer: websites, online stores, ordering systems, and automations with React, TypeScript, and AI.',
 
-  'hero.headline':
-    'I build digital products that combine code, automation, and AI to solve real problems — from sites and PWAs to dashboards, integrations, and intelligent workflows.',
-  'hero.keyword.digitalProducts': 'Digital Products',
-  'hero.keyword.frontend': 'Front-end',
-  'hero.keyword.ai': 'AI',
-  'hero.keyword.n8n': 'n8n',
-  'hero.keyword.rag': 'RAG',
-  'hero.keyword.dashboards': 'Dashboards',
-  'hero.keyword.pwas': 'PWAs',
-  'hero.cta.works': 'See work',
-  'hero.cta.contact': 'Get in touch',
-  'egg.sparkName': 'nice drag — ship it ✦',
+  'nav.label': 'Main',
+  'nav.services': 'Services',
+  'nav.works': 'Work',
+  'nav.process': 'How I work',
+  'nav.contact': 'Contact',
+  'nav.cta': 'WhatsApp',
+
+  'hero.status': 'Taking on new projects',
+  'hero.title': 'Websites and systems that do the manual work for you.',
+  'hero.intro':
+    'I’m Silas Henrique, a freelance front-end developer. I build landing pages, online stores, ordering systems, and automations for small businesses and agencies, using React, TypeScript, and AI.',
+  'hero.cta.primary': 'Chat on WhatsApp',
+  'hero.cta.secondary': 'See projects',
+  'hero.photoAlt': 'Silas Henrique',
 
   'works.title': 'Recent work',
   'works.intro':

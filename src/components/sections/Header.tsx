@@ -1,0 +1,63 @@
+import { FaWhatsapp } from 'react-icons/fa6';
+import Container from '../Container';
+import LocaleToggle from '../LocaleToggle';
+import ThemeToggle from '../ThemeToggle';
+import { pitch } from '../../data/pitch';
+import { useT } from '../../i18n/useT';
+import type { MessageKey } from '../../i18n';
+
+const NAV: readonly { href: string; key: MessageKey }[] = [
+  { href: '#servicos', key: 'nav.services' },
+  { href: '#projetos', key: 'nav.works' },
+  { href: '#processo', key: 'nav.process' },
+  { href: '#contato', key: 'nav.contact' },
+];
+
+export default function Header() {
+  const t = useT();
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        {t('skip')}
+      </a>
+      <Container className="flex h-16 items-center gap-6">
+        <a
+          href="#top"
+          className="text-[1.05rem] font-bold tracking-tight text-ink"
+        >
+          Silas Henrique
+        </a>
+
+        <nav aria-label={t('nav.label')} className="ml-auto hidden md:block">
+          <ul className="flex items-center gap-7 text-[0.95rem] text-ink-soft">
+            {NAV.map(({ href, key }) => (
+              <li key={href}>
+                <a href={href} className="transition-colors hover:text-ink">
+                  {t(key)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="ml-auto flex items-center gap-1 md:ml-2">
+          <LocaleToggle />
+          <ThemeToggle />
+          <a
+            href={pitch.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-2 hidden items-center gap-2 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-accent hover:text-accent-fg sm:inline-flex"
+          >
+            <FaWhatsapp aria-hidden className="size-4" />
+            {t('nav.cta')}
+          </a>
+        </div>
+      </Container>
+    </header>
+  );
+}

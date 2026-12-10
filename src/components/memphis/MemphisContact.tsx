@@ -1,5 +1,5 @@
 import { pitch } from '../../data/pitch';
-import SectionContainer from './SectionContainer';
+import Container from '../Container';
 import { useT } from '../../i18n/useT';
 
 const btnClass =
@@ -24,7 +24,7 @@ export default function MemphisContact() {
         hi
       </p>
 
-      <SectionContainer className="relative z-10">
+      <Container className="relative z-10">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
           <div className="flex flex-col lg:col-span-5">
             <h2 className="mp-font-display text-[clamp(2.25rem,5.5vw,3.75rem)] font-bold leading-[0.92] tracking-tight">
@@ -85,7 +85,7 @@ export default function MemphisContact() {
             </div>
           </div>
         </div>
-      </SectionContainer>
+      </Container>
     </section>
   );
 }

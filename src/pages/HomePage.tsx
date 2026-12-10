@@ -1,20 +1,16 @@
-import ThemeToggle from '../components/ThemeToggle';
-import LocaleToggle from '../components/LocaleToggle';
-import MemphisPop from '../components/memphis/MemphisPop';
+import Header from '../components/sections/Header';
+import Hero from '../components/sections/Hero';
 import MemphisMore from '../components/memphis/MemphisMore';
 import MemphisContact from '../components/memphis/MemphisContact';
-import SeoJsonLd from '../components/memphis/SeoJsonLd';
+import SeoJsonLd from '../components/SeoJsonLd';
 
 export default function HomePage() {
   return (
-    <div className="memphis min-h-dvh">
+    <div id="top" className="min-h-dvh bg-paper text-ink">
       <SeoJsonLd />
-      <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3">
-        <LocaleToggle />
-        <ThemeToggle />
-      </div>
+      <Header />
       <main id="conteudo">
-        <MemphisPop />
+        <Hero />
         <MemphisMore />
         <MemphisContact />
       </main>

@@ -1,23 +1,27 @@
 export const ptBR = {
   'locale.toggle': 'Idioma',
-  'theme.toggle': 'Tema',
+  'theme.toDark': 'Ativar tema escuro',
+  'theme.toLight': 'Ativar tema claro',
+  skip: 'Pular para o conteúdo',
 
-  'seo.title': 'Silas Henrique — Desenvolvedor Front-End',
+  'seo.title': 'Silas Henrique — Desenvolvedor Front-End Freelance',
   'seo.description':
-    'Portfólio de Silas Henrique: produtos digitais com React, TypeScript, automação e IA.',
+    'Silas Henrique, desenvolvedor front-end freelance: sites, lojas, sistemas de pedido e automações com React, TypeScript e IA.',
 
-  'hero.headline':
-    'Desenvolvo produtos digitais que unem código, automação e IA para resolver problemas reais — de sites e PWAs a dashboards, integrações e fluxos inteligentes.',
-  'hero.keyword.digitalProducts': 'Produtos Digitais',
-  'hero.keyword.frontend': 'Front-end',
-  'hero.keyword.ai': 'IA',
-  'hero.keyword.n8n': 'n8n',
-  'hero.keyword.rag': 'RAG',
-  'hero.keyword.dashboards': 'Dashboards',
-  'hero.keyword.pwas': 'PWAs',
-  'hero.cta.works': 'Ver trabalhos',
-  'hero.cta.contact': 'Falar comigo',
-  'egg.sparkName': 'nice drag — ship it ✦',
+  'nav.label': 'Principal',
+  'nav.services': 'Serviços',
+  'nav.works': 'Projetos',
+  'nav.process': 'Como trabalho',
+  'nav.contact': 'Contato',
+  'nav.cta': 'WhatsApp',
+
+  'hero.status': 'Aceitando novos projetos',
+  'hero.title': 'Sites e sistemas que fazem o trabalho manual por você.',
+  'hero.intro':
+    'Sou Silas Henrique, desenvolvedor front-end freelance. Crio landing pages, lojas, sistemas de pedido e automações para pequenos negócios e agências, com React, TypeScript e IA.',
+  'hero.cta.primary': 'Conversar no WhatsApp',
+  'hero.cta.secondary': 'Ver projetos',
+  'hero.photoAlt': 'Silas Henrique',
 
   'works.title': 'Trabalhos recentes',
   'works.intro':
