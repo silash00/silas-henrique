@@ -31,12 +31,8 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(STORAGE_KEY, next);
   };
 
-  const toggleLocale = () => {
-    setLocale(locale === 'pt-BR' ? 'en-US' : 'pt-BR');
-  };
-
   return (
-    <LocaleContext.Provider value={{ locale, setLocale, toggleLocale }}>
+    <LocaleContext.Provider value={{ locale, setLocale }}>
       {children}
     </LocaleContext.Provider>
   );

@@ -8,8 +8,6 @@
   font-display: swap;
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 /*
  * Palette — "Jellyfish"
  * Stout            #110B0B  ink (light) / ground (dark)
