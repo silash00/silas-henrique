@@ -9,7 +9,7 @@ Portfólio estático de [Silas Henrique](https://silashenrique.dev), construído
 | UI | React 19 + TypeScript |
 | Build | Vite 8 |
 | Estilo | Tailwind CSS v4 (`@tailwindcss/vite`) |
-| Motion | GSAP (`@gsap/react`) + Framer Motion |
+| Motion | GSAP (ScrollTrigger, SplitText) + `@gsap/react` |
 | UI primitives | Headless UI |
 | Runtime | Node.js 24 (Active LTS) — ver `.nvmrc` |
 
