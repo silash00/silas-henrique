@@ -19,12 +19,17 @@ export default function Contact() {
       const mm = gsap.matchMedia();
 
       mm.add(MOTION_OK, () => {
-        // The slab grows from an inset card to the full viewport width
+        // The slab grows from an inset arch to the full viewport width
         gsap.fromTo(
           '[data-slab]',
-          { clipPath: 'inset(0% 5% 0% 5% round 40px)' },
+          // Starts as an arch (elliptical top corners) and flattens out
           {
-            clipPath: 'inset(0% 0% 0% 0% round 0px)',
+            clipPath:
+              'inset(0% 4% 0% 4% round 50% 50% 0% 0% / 160px 160px 0px 0px)',
+          },
+          {
+            clipPath:
+              'inset(0% 0% 0% 0% round 50% 50% 0% 0% / 0px 0px 0px 0px)',
             ease: 'none',
             scrollTrigger: {
               trigger: root.current,
@@ -99,7 +104,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <p className="mt-16 border-t border-accent-fg/25 pt-6 text-base text-accent-fg/85 md:mt-24">
+          <p className="mt-16 border-t border-dashed border-accent-fg/30 pt-6 text-base text-accent-fg/85 md:mt-24">
             {t('contact.elsewhere')}{' '}
             <a
               href={pitch.linkedin}
