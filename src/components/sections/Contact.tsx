@@ -73,6 +73,7 @@ export default function Contact() {
       >
         <Container>
           <h2
+            key={locale}
             id="contact-title"
             data-contact-title
             className="display max-w-[12ch] text-[clamp(3rem,8.5vw,8rem)] text-slab-title"

@@ -72,6 +72,8 @@ export default function Hero() {
         <div className="grid flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <h1
+              // SplitText rewrites this node; a new key per locale lets React own fresh text
+              key={locale}
               id="hero-title"
               data-hero-title
               className="display max-w-[14ch] text-[clamp(2.9rem,6.4vw,6.25rem)] text-ink"
