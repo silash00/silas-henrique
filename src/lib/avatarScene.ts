@@ -78,8 +78,9 @@ export async function createAvatarScene(
       loader.loadAsync(depthUrl),
     ]);
   } catch (error) {
+    // Keep the context alive (no forceContextLoss): the same canvas may host
+    // a new renderer later, and a lost context cannot be recreated on it
     renderer.dispose();
-    renderer.forceContextLoss();
     throw error;
   }
   // Raw texel values in, raw values out: the image is already display-ready
@@ -132,7 +133,6 @@ export async function createAvatarScene(
       color.dispose();
       depth.dispose();
       renderer.dispose();
-      renderer.forceContextLoss();
     },
   };
 }
