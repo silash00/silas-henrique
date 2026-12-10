@@ -22,9 +22,9 @@ export const ptBR = {
     'Sou Silas Henrique, desenvolvedor front-end e creative developer. Crio sites, lojas e sistemas que simplificam o dia a dia de pequenos negócios, e experiências interativas com animação para marcas e agências.',
   'hero.cta.primary': 'Conversar no WhatsApp',
   'hero.cta.secondary': 'Ver projetos',
-  'hero.portraitLabel': 'Retrato de Silas Henrique formado por pontos',
-  'hero.portraitHint': 'Passe o cursor sobre o retrato',
-  'hero.portraitHintTouch': 'Toque e arraste sobre o retrato',
+  'hero.portraitLabel': 'Avatar 3D de Silas Henrique',
+  'hero.portraitHint': 'Mova o cursor para girar o avatar.',
+  'hero.portraitHintTouch': 'Arraste para girar o avatar.',
 
   'services.title': 'O que eu faço',
   'services.intro':

@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { FaWhatsapp } from 'react-icons/fa6';
 import Container from '../Container';
-import ParticlePortrait from '../ParticlePortrait';
+import Avatar3D from '../Avatar3D';
 import { pitch } from '../../data/pitch';
 import { useT } from '../../i18n/useT';
 import { useLocale } from '../../context/useLocale';
@@ -13,7 +13,7 @@ import {
   useGSAP,
 } from '../../lib/gsap';
 
-const PORTRAIT_SOURCE = '/images/silas-800.jpg';
+const AVATAR = '/images/avatar-3d.webp';
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -109,11 +109,8 @@ export default function Hero() {
           </div>
 
           <figure className="mx-auto w-full max-w-[22rem] sm:max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="aspect-square">
-              <ParticlePortrait
-                src={PORTRAIT_SOURCE}
-                label={t('hero.portraitLabel')}
-              />
+            <div data-hero-fade className="aspect-[4/5]">
+              <Avatar3D src={AVATAR} label={t('hero.portraitLabel')} />
             </div>
             <figcaption
               data-hero-fade

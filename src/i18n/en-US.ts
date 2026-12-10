@@ -24,9 +24,9 @@ export const enUS = {
     'I’m Silas Henrique, a front-end and creative developer. I build websites, stores, and systems that simplify day-to-day work for small businesses, plus interactive, motion-rich experiences for brands and agencies.',
   'hero.cta.primary': 'Chat on WhatsApp',
   'hero.cta.secondary': 'See projects',
-  'hero.portraitLabel': 'Portrait of Silas Henrique made of dots',
-  'hero.portraitHint': 'Move your cursor over the portrait',
-  'hero.portraitHintTouch': 'Touch and drag over the portrait',
+  'hero.portraitLabel': '3D avatar of Silas Henrique',
+  'hero.portraitHint': 'Move your cursor to turn the avatar.',
+  'hero.portraitHintTouch': 'Drag to turn the avatar.',
 
   'services.title': 'What I do',
   'services.intro':
