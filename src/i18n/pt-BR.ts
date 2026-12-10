@@ -15,14 +15,11 @@ export const ptBR = {
   'nav.contact': 'Contato',
   'nav.cta': 'WhatsApp',
 
-  'hero.status': 'Aceitando novos projetos',
   'hero.title': 'Sites e sistemas que fazem o trabalho manual por você.',
   'hero.intro':
     'Sou Silas Henrique, desenvolvedor front-end freelance. Crio landing pages, lojas, sistemas de pedido e automações para pequenos negócios e agências, com React, TypeScript e IA.',
   'hero.cta.primary': 'Conversar no WhatsApp',
   'hero.cta.secondary': 'Ver projetos',
-  'hero.photoAlt': 'Silas Henrique',
-  'hero.location': 'São Paulo',
   'hero.portraitLabel': 'Retrato de Silas Henrique formado por pontos',
   'hero.portraitHint': 'Passe o cursor sobre o retrato',
   'hero.portraitHintTouch': 'Toque e arraste sobre o retrato',

@@ -17,14 +17,11 @@ export const enUS = {
   'nav.contact': 'Contact',
   'nav.cta': 'WhatsApp',
 
-  'hero.status': 'Taking on new projects',
   'hero.title': 'Websites and systems that do the manual work for you.',
   'hero.intro':
     'I’m Silas Henrique, a freelance front-end developer. I build landing pages, online stores, ordering systems, and automations for small businesses and agencies, using React, TypeScript, and AI.',
   'hero.cta.primary': 'Chat on WhatsApp',
   'hero.cta.secondary': 'See projects',
-  'hero.photoAlt': 'Silas Henrique',
-  'hero.location': 'São Paulo',
   'hero.portraitLabel': 'Portrait of Silas Henrique made of dots',
   'hero.portraitHint': 'Move your cursor over the portrait',
   'hero.portraitHintTouch': 'Touch and drag over the portrait',

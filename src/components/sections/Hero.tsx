@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { FaWhatsapp } from 'react-icons/fa6';
 import Container from '../Container';
-import LocalClock from '../LocalClock';
 import ParticlePortrait from '../ParticlePortrait';
 import { pitch } from '../../data/pitch';
 import { useT } from '../../i18n/useT';
@@ -14,7 +13,6 @@ import {
   useGSAP,
 } from '../../lib/gsap';
 
-const PHOTO = '/images/silas-480.jpg';
 const PORTRAIT_SOURCE = '/images/silas-800.jpg';
 
 export default function Hero() {
@@ -42,31 +40,14 @@ export default function Hero() {
             }),
         });
 
-        gsap
-          .timeline({ defaults: { ease: 'expo.out' } })
-          .from(
-            '[data-hero-fade]',
-            { y: 18, autoAlpha: 0, duration: 1, stagger: 0.08 },
-            0.45
-          )
-          .from(
-            '[data-hero-rule]',
-            { scaleX: 0, duration: 1.4, ease: 'expo.inOut' },
-            0
-          )
-          .to(
-            '[data-hero-status]',
-            {
-              duration: 1.1,
-              scrambleText: {
-                text: '{original}',
-                chars: 'lowerCase',
-                speed: 0.5,
-                revealDelay: 0.25,
-              },
-            },
-            0.6
-          );
+        gsap.from('[data-hero-fade]', {
+          y: 18,
+          autoAlpha: 0,
+          duration: 1,
+          stagger: 0.08,
+          ease: 'expo.out',
+          delay: 0.45,
+        });
       });
 
       return () => mm.revert();
@@ -87,39 +68,8 @@ export default function Hero() {
       aria-labelledby="hero-title"
       className="relative overflow-hidden"
     >
-      <Container className="flex min-h-[calc(100svh-4rem)] flex-col py-8 md:py-10">
-        {/* Status strip */}
-        <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 pb-5 text-sm text-ink-soft">
-          <div data-hero-fade className="flex items-center gap-3">
-            <img
-              src={PHOTO}
-              alt={t('hero.photoAlt')}
-              width={480}
-              height={480}
-              className="size-10 rounded-xl object-cover"
-            />
-            <p className="inline-flex items-center gap-2 font-medium">
-              <span aria-hidden className="relative inline-flex size-2">
-                <span className="absolute inset-0 animate-ping rounded-full bg-signal opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex size-2 rounded-full bg-signal" />
-              </span>
-              <span key={t('hero.status')} data-hero-status>
-                {t('hero.status')}
-              </span>
-            </p>
-          </div>
-          <p data-hero-fade className="inline-flex items-center gap-2">
-            {t('hero.location')}
-            <LocalClock className="font-medium text-ink" />
-          </p>
-          <span
-            data-hero-rule
-            aria-hidden
-            className="rule-dashed absolute right-0 bottom-0 left-0 h-px origin-left"
-          />
-        </div>
-
-        <div className="grid flex-1 items-center gap-10 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-8 lg:pt-6">
+      <Container className="flex min-h-[calc(100svh-4rem)] flex-col py-14 md:py-20">
+        <div className="grid flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <h1
               id="hero-title"
