@@ -1,0 +1,127 @@
+import { useRef } from 'react';
+import { FaWhatsapp } from 'react-icons/fa6';
+import Container from '../Container';
+import { pitch } from '../../data/pitch';
+import { useT } from '../../i18n/useT';
+import { useLocale } from '../../context/useLocale';
+import { gsap, MOTION_OK, SplitText, useGSAP } from '../../lib/gsap';
+
+const linkClass =
+  'font-medium underline decoration-accent-fg/40 underline-offset-4 transition-colors hover:decoration-accent-fg';
+
+export default function Contact() {
+  const root = useRef<HTMLElement>(null);
+  const t = useT();
+  const { locale } = useLocale();
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add(MOTION_OK, () => {
+        // The slab grows from an inset card to the full viewport width
+        gsap.fromTo(
+          '[data-slab]',
+          { clipPath: 'inset(0% 5% 0% 5% round 40px)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 0px)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: root.current,
+              start: 'top bottom',
+              end: 'top 25%',
+              scrub: 0.6,
+            },
+          }
+        );
+
+        SplitText.create('[data-contact-title]', {
+          type: 'lines',
+          mask: 'lines',
+          linesClass: 'split-line',
+          autoSplit: true,
+          onSplit: (self) =>
+            gsap.from(self.lines, {
+              yPercent: 110,
+              duration: 1.1,
+              stagger: 0.1,
+              ease: 'expo.out',
+              scrollTrigger: {
+                trigger: '[data-contact-title]',
+                start: 'top 80%',
+                toggleActions: 'play none none reverse',
+              },
+            }),
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: root, dependencies: [locale], revertOnUpdate: true }
+  );
+
+  return (
+    <section ref={root} id="contato" aria-labelledby="contact-title">
+      <div
+        data-slab
+        className="bg-accent pt-24 pb-20 text-accent-fg md:pt-36 md:pb-28"
+      >
+        <Container>
+          <h2
+            id="contact-title"
+            data-contact-title
+            className="display max-w-[12ch] text-[clamp(3rem,8.5vw,8rem)]"
+          >
+            {t('contact.title')}
+          </h2>
+
+          <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-12 lg:items-end">
+            <p className="max-w-[44ch] text-lg leading-relaxed text-accent-fg/85 md:text-xl md:leading-relaxed lg:col-span-6">
+              {t('contact.intro')}
+            </p>
+
+            <div className="flex flex-col gap-6 lg:col-span-6 lg:items-end">
+              <a
+                href={pitch.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit items-center gap-3 rounded-full bg-accent-fg px-7 py-4 text-lg font-medium text-accent transition-transform hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <FaWhatsapp aria-hidden className="size-6" />
+                {t('contact.whatsapp')}
+              </a>
+              <p className="text-base text-accent-fg/85 lg:text-right">
+                {t('contact.emailLabel')}{' '}
+                <a href={`mailto:${pitch.email}`} className={linkClass}>
+                  {pitch.email}
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-16 border-t border-accent-fg/25 pt-6 text-base text-accent-fg/85 md:mt-24">
+            {t('contact.elsewhere')}{' '}
+            <a
+              href={pitch.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              LinkedIn
+            </a>{' '}
+            {t('contact.and')}{' '}
+            <a
+              href={pitch.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClass}
+            >
+              GitHub
+            </a>
+            .
+          </p>
+        </Container>
+      </div>
+    </section>
+  );
+}

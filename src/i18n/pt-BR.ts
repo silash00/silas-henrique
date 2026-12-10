@@ -91,14 +91,15 @@ export const ptBR = {
   'works.modal.close': 'Fechar',
   'works.modal.open': 'Ver detalhes do projeto',
 
-  'contact.title': 'Vamos conversar.',
+  'contact.title': 'Tem um projeto em mente?',
   'contact.intro':
-    'Os melhores projetos quase sempre começam com uma conversa.',
-  'contact.introMore':
-    'Se você tem uma ideia, um desafio ou quer trocar experiências sobre tecnologia, será um prazer responder.',
-  'contact.write': 'Enviar um e-mail →',
-  'contact.also': 'Ou me encontre aqui',
-  'contact.footer': 'Criando soluções através da tecnologia.',
+    'Me conte o que você precisa. Eu respondo com perguntas, uma ideia de caminho e os próximos passos.',
+  'contact.whatsapp': 'Conversar no WhatsApp',
+  'contact.emailLabel': 'Prefere e-mail?',
+  'contact.elsewhere': 'Também estou no',
+  'contact.and': 'e',
+
+  'footer.top': 'Voltar ao topo',
 } as const;
 
 export type Messages = { [K in keyof typeof ptBR]: string };

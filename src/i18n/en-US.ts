@@ -93,11 +93,13 @@ export const enUS = {
   'works.modal.close': 'Close',
   'works.modal.open': 'View project details',
 
-  'contact.title': "Let's talk.",
-  'contact.intro': 'The best projects almost always start with a conversation.',
-  'contact.introMore':
-    'If you have an idea, a challenge, or just want to swap notes about tech, I’d be happy to hear from you.',
-  'contact.write': 'Send an email →',
-  'contact.also': 'Or find me here',
-  'contact.footer': 'Building solutions through technology.',
+  'contact.title': 'Have a project in mind?',
+  'contact.intro':
+    'Tell me what you need. I’ll reply with questions, a suggested approach, and next steps.',
+  'contact.whatsapp': 'Chat on WhatsApp',
+  'contact.emailLabel': 'Prefer email?',
+  'contact.elsewhere': 'You can also find me on',
+  'contact.and': 'and',
+
+  'footer.top': 'Back to top',
 } as const satisfies Messages;

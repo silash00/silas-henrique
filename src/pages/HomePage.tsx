@@ -1,9 +1,10 @@
 import Header from '../components/sections/Header';
 import Hero from '../components/sections/Hero';
 import Services from '../components/sections/Services';
-import Process from '../components/sections/Process';
 import Works from '../components/sections/Works';
-import MemphisContact from '../components/memphis/MemphisContact';
+import Process from '../components/sections/Process';
+import Contact from '../components/sections/Contact';
+import Footer from '../components/sections/Footer';
 import SeoJsonLd from '../components/SeoJsonLd';
 
 export default function HomePage() {
@@ -16,8 +17,9 @@ export default function HomePage() {
         <Services />
         <Works />
         <Process />
-        <MemphisContact />
+        <Contact />
       </main>
+      <Footer />
     </div>
   );
 }
