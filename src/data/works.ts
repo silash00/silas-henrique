@@ -27,7 +27,7 @@ export const WORKS: readonly WorkItem[] = [
     kindKey: 'works.essencia.kind',
     blurbKey: 'works.essencia.blurb',
     detailKey: 'works.essencia.detail',
-    techs: ['React', 'TypeScript', 'PIX', 'Vite'],
+    techs: ['React', 'TypeScript', 'Pix', 'Vite'],
     media: {
       thumb: asset('essencia-thumb.webp'),
       video: asset('essencia.webm'),

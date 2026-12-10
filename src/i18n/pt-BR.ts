@@ -2,7 +2,8 @@ export const ptBR = {
   'locale.toggle': 'Idioma',
   skip: 'Pular para o conteúdo',
 
-  'seo.title': 'Silas Henrique — Desenvolvedor Front-End e Creative Developer',
+  'seo.title':
+    'Silas Henrique — Sites, lojas e automações | Front-end e creative developer',
   'seo.description':
     'Silas Henrique, desenvolvedor front-end e creative developer freelance: sites, lojas, sistemas de pedido, automações e experiências interativas com animação.',
   'tab.away': 'Psiu, seu site novo está aqui 👀',
@@ -16,9 +17,9 @@ export const ptBR = {
   'nav.contact': 'Contato',
   'nav.cta': 'WhatsApp',
 
-  'hero.title': 'Sites e sistemas que fazem o trabalho manual por você.',
+  'hero.title': 'Sites bonitos que também trabalham por você.',
   'hero.intro':
-    'Sou Silas Henrique, desenvolvedor front-end e creative developer. Crio sites, lojas e sistemas que simplificam o dia a dia de pequenos negócios, e experiências interativas com animação para marcas e agências.',
+    'Sou Silas Henrique, desenvolvedor front-end e creative developer freelancer. Para pequenos negócios, crio sites, lojas e sistemas que simplificam o dia a dia. Para marcas e agências, desenvolvo experiências interativas com animação.',
   'hero.cta.primary': 'Conversar no WhatsApp',
   'hero.cta.secondary': 'Ver projetos',
   'hero.portraitLabel': 'Avatar 3D de Silas Henrique',
@@ -27,16 +28,16 @@ export const ptBR = {
 
   'services.title': 'O que eu faço',
   'services.intro':
-    'Projetos pequenos e médios, do primeiro rascunho ao site no ar. Você fala com quem constrói.',
+    'Projetos pequenos e médios, da primeira conversa ao site no ar.',
   'services.sites.title': 'Sites e landing pages',
   'services.sites.body':
     'Páginas rápidas, fáceis de editar e pensadas para transformar visita em contato.',
   'services.commerce.title': 'Lojas e sistemas de pedido',
   'services.commerce.body':
-    'Vitrines, catálogos e fluxos de pedido com PIX e WhatsApp, sem planilha manual nem retrabalho.',
+    'Vitrines, catálogos e fluxos de pedido com Pix e WhatsApp, sem planilha manual nem retrabalho.',
   'services.automation.title': 'Automações e IA',
   'services.automation.body':
-    'Integrações com n8n, assistentes com IA e painéis que tiram tarefas repetitivas do seu dia.',
+    'Conecto as ferramentas que você já usa — planilha, WhatsApp, e-mail, formulário — e crio assistentes com IA e painéis que tiram tarefas repetitivas do seu dia.',
   'services.creative.title': 'Sites criativos e interativos',
   'services.creative.body':
     'Animações guiadas pelo scroll, microinterações e efeitos visuais que fazem a marca ser lembrada, sem deixar o site lento.',
@@ -75,25 +76,25 @@ export const ptBR = {
     'Você acompanha o progresso por um link de prévia e dá retorno durante o caminho.',
   'process.launch.title': 'Entrega',
   'process.launch.body':
-    'Publico, mostro como usar e acompanho os primeiros dias no ar.',
+    'Publico, mostro como usar e fico disponível por 30 dias para ajustes.',
 
   'works.title': 'Projetos recentes',
   'works.intro':
-    'Cada um começou com um problema concreto de quem me contratou.',
+    'Cada projeto começou com um problema concreto de um negócio real.',
 
   'works.loop.name': 'loöp',
   'works.loop.kind': 'Site institucional para agência criativa',
   'works.loop.blurb':
     'Uma vitrine digital à altura de uma agência criativa: rápida, fluida e totalmente editável sem tocar em código.',
   'works.loop.detail':
-    'Site institucional da agência loöp como experiência headless: a equipe monta páginas com blocos reutilizáveis (slices), publica na hora e mantém identidade forte com motion, Lottie e carrosséis — com preview, revalidação via webhook, SEO e OpenGraph desde a base.',
+    'Site institucional da agência loöp com painel de edição: a equipe monta páginas novas combinando blocos prontos e publica na hora, sem depender de programador. A identidade da marca aparece em animações e carrosséis, e o site já nasceu otimizado para o Google e para compartilhar nas redes.',
 
   'works.essencia.name': 'Essência Burguer',
   'works.essencia.kind': 'Sistema de pedidos para evento beneficente',
   'works.essencia.blurb':
-    'Transformei a venda manual de um evento de igreja em um fluxo de pedido completo, com pagamento PIX e organização automática — feito para o voluntário e para o cliente.',
+    'Transformei a venda manual de um evento de igreja em um fluxo de pedido completo, com pagamento Pix e organização automática — feito para o voluntário e para o cliente.',
   'works.essencia.detail':
-    'Aplicação de pedidos para ação beneficente: fluxo em etapas com validação, PIX Copia e Cola gerado no app (BR Code EMV), endereço via CEP, entrega/retirada e registro automático em planilha com confirmação no WhatsApp — menos erro, mais tempo para os voluntários.',
+    'Sistema de pedidos para uma ação beneficente: o cliente monta o pedido passo a passo, digita o CEP para preencher o endereço, escolhe entrega ou retirada e paga com um Pix Copia e Cola gerado na hora. Cada pedido cai sozinho na planilha e o cliente recebe a confirmação no WhatsApp — menos erro, mais tempo para os voluntários.',
 
   'works.icp.name': 'ICP Store',
   'works.icp.kind': 'Vitrine de moda com pedido pelo WhatsApp',
@@ -105,9 +106,9 @@ export const ptBR = {
   'works.jd.name': 'JD Ergonomia',
   'works.jd.kind': 'Landing page de consultoria em ergonomia',
   'works.jd.blurb':
-    'Uma página que traduz credibilidade técnica em confiança — e transforma visitante em lead qualificado.',
+    'Uma página que traduz credibilidade técnica em confiança — e transforma visitas em pedidos de orçamento.',
   'works.jd.detail':
-    'Landing de consultoria em ergonomia ocupacional: narrativa de conversão (serviços, benefícios, depoimentos, contato), autoridade com base em NR-01/NR-17 e formulário que persiste leads no backend com feedback em tempo real — design responsivo e revelações no scroll.',
+    'Landing page para uma consultoria em ergonomia do trabalho: conduz o visitante por serviços, benefícios e depoimentos até o contato, reforça a autoridade técnica com base nas normas NR-01 e NR-17 e guarda cada mensagem do formulário em um banco de dados, com confirmação na hora. Funciona bem no celular, com animações suaves ao rolar.',
 
   'works.builtWith': 'Feito com',
   'works.details': 'Ver detalhes',
@@ -115,14 +116,17 @@ export const ptBR = {
   'works.modal.close': 'Fechar',
   'works.modal.open': 'Ver detalhes do projeto',
 
+  'whatsapp.message':
+    'Oi, Silas! Vim pelo seu site e quero conversar sobre um projeto.',
+
   'contact.title': 'Tem um projeto em mente?',
   'contact.intro':
-    'Me conte o que você precisa. Eu respondo com perguntas, uma ideia de caminho e os próximos passos.',
+    'Me conte o que você precisa. Respondo em até 1 dia útil com perguntas, uma ideia de caminho e um orçamento sem compromisso.',
   'contact.whoReplies': 'Você fala direto com Silas, sem intermediários.',
   'contact.whatsapp': 'Conversar no WhatsApp',
   'contact.emailLabel': 'Prefere e-mail?',
   'contact.elsewhere': 'Também estou no',
-  'contact.and': 'e',
+  'contact.and': 'e no',
 
   'footer.top': 'Voltar ao topo',
 } as const;
