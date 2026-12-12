@@ -41,7 +41,8 @@ export default function Footer() {
     <footer ref={root} className="overflow-hidden pt-8 text-sm text-ink-soft">
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p>
+          {/* The year is baked in at build time; a new year may differ until the next deploy */}
+          <p suppressHydrationWarning>
             © {year} {pitch.name}
           </p>
           <a href="#top" className="transition-colors hover:text-ink">

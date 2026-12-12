@@ -26,3 +26,4 @@ dist-ssr
 
 # Browser automation artifacts (Playwright MCP)
 .playwright-mcp/
+.ssr
