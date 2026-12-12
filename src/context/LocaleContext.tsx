@@ -1,43 +1,52 @@
 import { useEffect, useState } from 'react';
 import { LocaleContext, type Locale } from './locale';
-import { messages, resolveLocaleFromNavigator } from '../i18n';
-
-const STORAGE_KEY = 'locale';
-
-// Storage can throw (blocked cookies, some webviews); the site must still load
-function readStoredLocale(): Locale | null {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'pt-BR' || stored === 'en-US') return stored;
-  } catch {
-    // fall through to the browser language
-  }
-  return null;
-}
+import { localeFromPath, messages, pathForLocale, SITE_URL } from '../i18n';
+import { storeLocale } from './storedLocale';
 
 function syncDocumentMeta(locale: Locale) {
   document.documentElement.lang = locale;
   document.title = messages[locale]['seo.title'];
-  const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.setAttribute('content', messages[locale]['seo.description']);
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute('content', messages[locale]['seo.description']);
+  document
+    .querySelector('link[rel="canonical"]')
+    ?.setAttribute('href', `${SITE_URL}${pathForLocale(locale)}`);
 }
 
-export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    return readStoredLocale() ?? resolveLocaleFromNavigator();
-  });
+type LocaleProviderProps = {
+  /** Comes from the URL, so the prerendered HTML and the client agree. */
+  initialLocale: Locale;
+  children: React.ReactNode;
+};
+
+export function LocaleProvider({
+  initialLocale,
+  children,
+}: LocaleProviderProps) {
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   useEffect(() => {
     syncDocumentMeta(locale);
   }, [locale]);
 
+  // Back/forward between `/` and `/en/` switches the language in place
+  useEffect(() => {
+    const onPopState = () =>
+      setLocaleState(localeFromPath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
   const setLocale = (next: Locale) => {
+    storeLocale(next);
+    if (next === locale) return;
     setLocaleState(next);
-    try {
-      localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // the choice still applies for this visit
-    }
+    window.history.pushState(
+      null,
+      '',
+      `${pathForLocale(next)}${window.location.hash}`
+    );
   };
 
   return (

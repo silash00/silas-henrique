@@ -10,6 +10,22 @@ export const messages: Record<Locale, Messages> = {
   'en-US': enUS,
 };
 
+export const LOCALES: readonly Locale[] = ['pt-BR', 'en-US'];
+
+export const SITE_URL = 'https://silashenrique.dev';
+
+/**
+ * Each language lives at its own address so search engines index both:
+ * Portuguese at `/`, English at `/en/`.
+ */
+export function pathForLocale(locale: Locale): string {
+  return locale === 'en-US' ? '/en/' : '/';
+}
+
+export function localeFromPath(pathname: string): Locale {
+  return /^\/en(\/|$)/.test(pathname) ? 'en-US' : 'pt-BR';
+}
+
 export function resolveLocaleFromNavigator(
   language = typeof navigator !== 'undefined' ? navigator.language : 'pt-BR'
 ): Locale {

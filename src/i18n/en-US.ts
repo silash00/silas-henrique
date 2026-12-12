@@ -2,12 +2,18 @@ import type { Messages } from './pt-BR';
 
 export const enUS = {
   'locale.toggle': 'Language',
+  // Shown to visitors whose browser speaks English while on the Portuguese page
+  'locale.suggest.text': 'This site is also available in English.',
+  'locale.suggest.accept': 'View in English',
+  'locale.suggest.close': 'Close',
   skip: 'Skip to content',
 
   'seo.title':
     'Silas Henrique — Websites, Stores & Automation | Front-end & Creative Developer',
   'seo.description':
     'Silas Henrique, freelance front-end and creative developer: websites, online stores, ordering systems, automations, and interactive experiences with motion.',
+  'seo.ogImageAlt':
+    'Silas Henrique, Front-End & Creative Developer, beside a 3D avatar',
   'tab.away': 'Psst, your new website is here 👀',
   'tab.back': 'Glad you’re back :)',
 

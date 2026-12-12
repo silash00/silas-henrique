@@ -1,11 +1,17 @@
 export const ptBR = {
   'locale.toggle': 'Idioma',
+  // Shown to visitors whose browser speaks Portuguese while on the English page
+  'locale.suggest.text': 'Este site também está em português.',
+  'locale.suggest.accept': 'Ver em português',
+  'locale.suggest.close': 'Fechar',
   skip: 'Pular para o conteúdo',
 
   'seo.title':
     'Silas Henrique — Sites, lojas e automações | Front-end e creative developer',
   'seo.description':
     'Silas Henrique, desenvolvedor front-end e creative developer freelance: sites, lojas, sistemas de pedido, automações e experiências interativas com animação.',
+  'seo.ogImageAlt':
+    'Silas Henrique, Front-End & Creative Developer, ao lado do seu avatar 3D',
   'tab.away': 'Psiu, seu site novo está aqui 👀',
   'tab.back': 'Que bom que você voltou :)',
 

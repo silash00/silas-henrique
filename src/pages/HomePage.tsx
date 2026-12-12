@@ -7,6 +7,7 @@ import Process from '../components/sections/Process';
 import Contact from '../components/sections/Contact';
 import Footer from '../components/sections/Footer';
 import SeoJsonLd from '../components/SeoJsonLd';
+import LocaleSuggestion from '../components/LocaleSuggestion';
 import BlueprintGuides from '../components/BlueprintGuides';
 import ScrollRuler from '../components/ScrollRuler';
 import { useAwayTitle } from '../hooks/useAwayTitle';
@@ -29,6 +30,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
+      <LocaleSuggestion />
     </div>
   );
 }

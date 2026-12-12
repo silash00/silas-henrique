@@ -134,3 +134,10 @@ html {
     right top;
   background-repeat: repeat-y;
 }
+
+@keyframes locale-suggest-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
