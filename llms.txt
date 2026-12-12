@@ -1,0 +1,29 @@
+# Silas Henrique
+
+> Freelance front-end and creative developer based in Brazil. Builds websites, online stores, ordering systems, automations (including AI assistants) and interactive, motion-rich experiences for small businesses, agencies and brands. Works in Portuguese and English.
+
+The site is a single page, available in Portuguese (https://silashenrique.dev/) and English (https://silashenrique.dev/en/). Contact is via WhatsApp or email, both linked on the page.
+
+## Site
+
+- [Portfolio (Portuguese)](https://silashenrique.dev/): services, recent projects, background, process and contact
+- [Portfolio (English)](https://silashenrique.dev/en/): same content in English
+
+## Services
+
+- Websites and landing pages: fast, easy-to-edit pages built to turn visits into inquiries
+- Stores and ordering systems: storefronts, catalogs and ordering flows with Pix and WhatsApp
+- Automation and AI: connecting spreadsheets, WhatsApp, email and forms; AI assistants and dashboards
+- Creative, interactive websites: scroll-driven animation, micro-interactions and visual effects
+
+## Recent projects
+
+- [Essência Burguer](https://essencia-burguer.com.br/): ordering system for a charity event, with Pix payment, automatic spreadsheet and WhatsApp confirmation
+- loöp: company website for a creative agency, with a block-based editing dashboard
+- [ICP Store](https://icp-store.vercel.app/): fashion storefront where each product opens a WhatsApp conversation
+- [JD Ergonomia](https://jd-ergonomia.vercel.app/): landing page for an occupational ergonomics consultancy
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/silashsilva/)
+- [GitHub](https://github.com/silash00)
