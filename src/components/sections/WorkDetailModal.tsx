@@ -71,7 +71,7 @@ export default function WorkDetailModal({
                       rel="noopener noreferrer"
                       className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg transition-transform hover:-translate-y-0.5"
                     >
-                      {t('works.cta.live')}
+                      {t(shown.ctaKey ?? 'works.cta.live')}
                       <LuArrowUpRight aria-hidden className="size-4" />
                     </a>
                   )}

@@ -16,11 +16,26 @@ export type WorkItem = {
   techs: readonly string[];
   media: WorkMedia;
   url?: string;
+  /** Label for the `url` link; defaults to the live-site label. */
+  ctaKey?: MessageKey;
 };
 
 const asset = (file: string) => `${import.meta.env.BASE_URL}portfolio/${file}`;
 
 export const WORKS: readonly WorkItem[] = [
+  {
+    id: 'notchinho',
+    nameKey: 'works.notchinho.name',
+    kindKey: 'works.notchinho.kind',
+    blurbKey: 'works.notchinho.blurb',
+    detailKey: 'works.notchinho.detail',
+    techs: ['Swift', 'SwiftUI', 'AppKit', 'GitHub Actions'],
+    media: {
+      thumb: asset('notchinho-thumb.webp'),
+    },
+    url: 'https://github.com/silash00/Notchinho',
+    ctaKey: 'works.cta.repo',
+  },
   {
     id: 'essencia',
     nameKey: 'works.essencia.name',

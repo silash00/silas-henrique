@@ -116,9 +116,17 @@ export const ptBR = {
   'works.jd.detail':
     'Landing page para uma consultoria em ergonomia do trabalho: conduz o visitante por serviços, benefícios e depoimentos até o contato, reforça a autoridade técnica com base nas normas NR-01 e NR-17 e guarda cada mensagem do formulário em um banco de dados, com confirmação na hora. Funciona bem no celular, com animações suaves ao rolar.',
 
+  'works.notchinho.name': 'Notchinho',
+  'works.notchinho.kind': 'App de código aberto para macOS',
+  'works.notchinho.blurb':
+    'Transformei o notch do Mac em um painel útil: música, agenda, clima, bateria e o uso do Claude Code, a um passo do cursor.',
+  'works.notchinho.detail':
+    'App nativo para macOS que dá uso ao espaço em volta do notch da câmera. Ao passar o mouse, ele se abre num painel com o que está tocando, a próxima reunião com botão para entrar, clima, bateria, AirPods e cotações. Avisos rápidos surgem do próprio notch e fecham sozinhos, e dá para acompanhar e aprovar o que os agentes do Claude Code estão fazendo sem trocar de janela. Leve (cerca de 2 MB), com código aberto e testes automatizados.',
+
   'works.builtWith': 'Feito com',
   'works.details': 'Ver detalhes',
   'works.cta.live': 'Abrir site',
+  'works.cta.repo': 'Ver no GitHub',
   'works.modal.close': 'Fechar',
   'works.modal.open': 'Ver detalhes do projeto',
 
