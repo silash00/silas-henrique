@@ -117,9 +117,17 @@ export const enUS = {
   'works.jd.detail':
     'Landing page for an occupational ergonomics consultancy: it guides visitors through services, benefits, and testimonials to the contact form, builds authority on Brazil’s NR-01 and NR-17 workplace standards, and saves every inquiry to a database with instant confirmation. Mobile-friendly, with subtle scroll animations.',
 
+  'works.notchinho.name': 'Notchinho',
+  'works.notchinho.kind': 'Open-source macOS app',
+  'works.notchinho.blurb':
+    "I turned the Mac's notch into a useful panel: music, calendar, weather, battery and Claude Code usage, right next to the cursor.",
+  'works.notchinho.detail':
+    "A native macOS app that puts the space around the camera notch to work. Hover over it and it opens into a panel with what's playing, your next meeting with a Join button, weather, battery, AirPods and market rates. Quick alerts slide out of the notch and close on their own, and you can follow and approve what Claude Code agents are doing without switching windows. Lightweight (about 2 MB), open source and covered by automated tests.",
+
   'works.builtWith': 'Built with',
   'works.details': 'View details',
   'works.cta.live': 'Visit site',
+  'works.cta.repo': 'View on GitHub',
   'works.modal.close': 'Close',
   'works.modal.open': 'View project details',
 

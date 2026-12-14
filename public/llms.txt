@@ -18,6 +18,7 @@ The site is a single page, available in Portuguese (https://silashenrique.dev/) 
 
 ## Recent projects
 
+- [Notchinho](https://github.com/silash00/Notchinho): open-source macOS app that turns the Mac's notch into a panel for music, calendar, weather, battery and Claude Code activity
 - [Essência Burguer](https://essencia-burguer.com.br/): ordering system for a charity event, with Pix payment, automatic spreadsheet and WhatsApp confirmation
 - loöp: company website for a creative agency, with a block-based editing dashboard
 - [ICP Store](https://icp-store.vercel.app/): fashion storefront where each product opens a WhatsApp conversation

@@ -155,7 +155,7 @@ export default function Works() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-sm font-medium underline decoration-ink-soft underline-offset-4 transition-colors hover:decoration-accent"
                       >
-                        {t('works.cta.live')}
+                        {t(work.ctaKey ?? 'works.cta.live')}
                         <LuArrowUpRight aria-hidden className="size-4" />
                       </a>
                     )}
